@@ -1,0 +1,1265 @@
+{
+ "format": "icewrit/1",
+ "params": {
+  "seedTxs": [
+   "3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657"
+  ],
+  "until": "2026-02-23T00:00:00Z",
+  "minNative": "50000",
+  "minOther": "5000",
+  "maxDepth": 3
+ },
+ "incidentStart": "2026-02-22T00:24:27Z",
+ "stolen": {
+  "native": "61249278.3064502"
+ },
+ "accounts": [
+  {
+   "address": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+   "depth": 0,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value",
+    "label": "YieldBlox Attacker"
+   },
+   "received": {
+    "native": "61249278.3064502"
+   },
+   "held": {
+    "native": "45068234.6634890"
+   },
+   "receipt": [
+    {
+     "op": "263455046284169217",
+     "tx": "3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657",
+     "time": "2026-02-22T00:24:27Z",
+     "kind": "seed",
+     "from": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+     "asset": "native",
+     "amount": "61249278.3064502",
+     "traced": "61249278.3064502"
+    }
+   ]
+  },
+  {
+   "address": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+   "depth": 1,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "8001025.9559760",
+    "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN": "439101.2274049"
+   },
+   "held": {
+    "native": "2500814.2447223"
+   },
+   "receipt": [
+    {
+     "op": "263455265326989313",
+     "tx": "a16d4279aa5f2bbfa58c11ae1f3b83c55e76ec0236d37feee025cdf2258e3b58",
+     "time": "2026-02-22T00:29:23Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "1000.0000000",
+     "traced": "1000.0000000"
+    },
+    {
+     "op": "263458568156696577",
+     "tx": "3bebed0a423a2091396ac08591b46baa98cfa51c938c6ae04d38c54c6f361c1c",
+     "time": "2026-02-22T01:43:47Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "3000000.0000000",
+     "traced": "3000000.0000000"
+    },
+    {
+     "op": "263458602517487617",
+     "tx": "3a5b6712ef342789d4189d1f77d193de90cc2e5ed10859c52382fe9ebe4adb94",
+     "time": "2026-02-22T01:44:32Z",
+     "kind": "payment",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "158633.2818353",
+     "traced": "144287.2474340"
+    },
+    {
+     "op": "263458602517487619",
+     "tx": "3a5b6712ef342789d4189d1f77d193de90cc2e5ed10859c52382fe9ebe4adb94",
+     "time": "2026-02-22T01:44:32Z",
+     "kind": "account_merge",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "native",
+     "amount": "6.4848086",
+     "traced": "6.4848086"
+    },
+    {
+     "op": "263458735660498945",
+     "tx": "b88f3e040481425d7e80e613d5721a52bcf9c2ccf94ae3fc4056c9bec989989b",
+     "time": "2026-02-22T01:47:37Z",
+     "kind": "payment",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "79261.9735186",
+     "traced": "68122.7876012"
+    },
+    {
+     "op": "263458735660498947",
+     "tx": "b88f3e040481425d7e80e613d5721a52bcf9c2ccf94ae3fc4056c9bec989989b",
+     "time": "2026-02-22T01:47:37Z",
+     "kind": "account_merge",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "native",
+     "amount": "6.4856587",
+     "traced": "6.4856587"
+    },
+    {
+     "op": "263459263941947393",
+     "tx": "53bf688f5adf88d4484161cc937009375bbe947dbb22b4e61aa23671dd0f53d2",
+     "time": "2026-02-22T01:59:36Z",
+     "kind": "path_payment",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "79122.0797266",
+     "traced": "79122.0797266"
+    },
+    {
+     "op": "263459620423639041",
+     "tx": "6fa5856a932f4dc885898a9179c8732ea4f418c207a064f2befe179888a4cc4d",
+     "time": "2026-02-22T02:07:57Z",
+     "kind": "payment",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "158064.7017856",
+     "traced": "148533.7905363"
+    },
+    {
+     "op": "263459620423639043",
+     "tx": "6fa5856a932f4dc885898a9179c8732ea4f418c207a064f2befe179888a4cc4d",
+     "time": "2026-02-22T02:07:57Z",
+     "kind": "account_merge",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "native",
+     "amount": "6.4856887",
+     "traced": "6.4856887"
+    },
+    {
+     "op": "263460006970761217",
+     "tx": "ddba30c7be45b713a9764e6a97ead96dd76d43747aeefe9ba2025eb65ff09c64",
+     "time": "2026-02-22T02:16:50Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "5000000.0000000",
+     "traced": "5000000.0000000"
+    },
+    {
+     "op": "263460088574939137",
+     "tx": "5abbaddcc05d549b54ba41e000ce6275f75e623da184ce7aee1d3ca1a0778f86",
+     "time": "2026-02-22T02:18:41Z",
+     "kind": "path_payment",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "157236.0012154",
+     "traced": "157236.0012154"
+    },
+    {
+     "op": "263460578203336705",
+     "tx": "77a2ef1e87110b27f4cce366c587093efeee1ca92ee3b1addccf2817ae651a75",
+     "time": "2026-02-22T02:29:44Z",
+     "kind": "payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "78157.4018334",
+     "traced": "78157.4018334"
+    },
+    {
+     "op": "263460578203336707",
+     "tx": "77a2ef1e87110b27f4cce366c587093efeee1ca92ee3b1addccf2817ae651a75",
+     "time": "2026-02-22T02:29:44Z",
+     "kind": "account_merge",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "native",
+     "amount": "6.4998200",
+     "traced": "6.4998200"
+    },
+    {
+     "op": "263461278281834497",
+     "tx": "e84cceb679bde1695bcba07e72b86e03ff42fc91781afa42f33902511f160359",
+     "time": "2026-02-22T02:45:44Z",
+     "kind": "path_payment",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "76691.9675872",
+     "traced": "76691.9675872"
+    }
+   ]
+  },
+  {
+   "address": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+   "depth": 1,
+   "scope": {
+    "class": "review",
+    "reason": "active 43 days before the theft"
+   },
+   "received": {
+    "native": "3510000.0000000"
+   },
+   "held": {},
+   "receipt": [
+    {
+     "op": "263455694824304641",
+     "tx": "26e0aa7685a6b354a872c844811a402359cc8959c85f17c7fe20c02f1309d460",
+     "time": "2026-02-22T00:39:08Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "10000.0000000",
+     "traced": "10000.0000000"
+    },
+    {
+     "op": "263456768565501953",
+     "tx": "f89f44e747ae284027cff956ad535732aa1126723ea79e07abdf18a28f976552",
+     "time": "2026-02-22T01:03:09Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "100000.0000000",
+     "traced": "100000.0000000"
+    },
+    {
+     "op": "263457429990617089",
+     "tx": "d3df67326a29aeab48c23b6fb0a0b7b853f36ceb9f20991263e9d0999fa420dd",
+     "time": "2026-02-22T01:18:04Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263458125774938113",
+     "tx": "eec7d93468d4fe2de9017c7b872fa7d1bdcc06e8dc54e56957852e6288931c6f",
+     "time": "2026-02-22T01:33:49Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263459212401827841",
+     "tx": "4f29be031dda2b9182d985108fb0e0fad277a55f4345dd02c7abdc0469e7babc",
+     "time": "2026-02-22T01:58:25Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "500000.0000000",
+     "traced": "500000.0000000"
+    },
+    {
+     "op": "263459749273325569",
+     "tx": "cb8b4e5813618652808fa4d504cf7bce8d67d3470074a9b2897698554fb5b874",
+     "time": "2026-02-22T02:10:59Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "500000.0000000",
+     "traced": "500000.0000000"
+    },
+    {
+     "op": "263460191654899713",
+     "tx": "9c3ce7496ae28176a4f9b7731ada689bdece3e2c80e491df31223d3021da6f9d",
+     "time": "2026-02-22T02:21:00Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "500000.0000000",
+     "traced": "500000.0000000"
+    },
+    {
+     "op": "263460702755938305",
+     "tx": "ff220b6557f1ac4e322e8d6008055466dc1ccc6c2ae806a6f13c91f521cc3f9d",
+     "time": "2026-02-22T02:32:40Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "500000.0000000",
+     "traced": "500000.0000000"
+    },
+    {
+     "op": "263461093597319169",
+     "tx": "bf889aa3183cb079eb6dd6d53e19d540e36797bfa314608be2ee98fe71c985d6",
+     "time": "2026-02-22T02:41:30Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "800000.0000000",
+     "traced": "800000.0000000"
+    }
+   ]
+  },
+  {
+   "address": "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+   "depth": 1,
+   "scope": {
+    "class": "infrastructure",
+    "reason": "listed in the public directory as exchange, memo-required",
+    "label": "Binance Deposits"
+   },
+   "received": {
+    "native": "3810000.0000000"
+   },
+   "held": {
+    "native": "3810000.0000000"
+   },
+   "receipt": [
+    {
+     "op": "263455853737254913",
+     "tx": "820cf3a009724ff3f013a42c5fafe4bae4a7c3d5f350a16fab76c182e75ed8c3",
+     "time": "2026-02-22T00:42:42Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "9999.9999900",
+     "traced": "9999.9999900"
+    },
+    {
+     "op": "263456867349483521",
+     "tx": "103f98943df28b3af2b36c2b76394f3369e3bfe6df3c74b7d14c9572a0dc3c44",
+     "time": "2026-02-22T01:05:21Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "99999.9999900",
+     "traced": "99999.9999900"
+    },
+    {
+     "op": "263457176587329537",
+     "tx": "1b6ecdc9f6847930c76bf8820bf891da764cf6c63025f33e6948c46f676667f1",
+     "time": "2026-02-22T01:12:20Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "100000.0000000",
+     "traced": "100000.0000000"
+    },
+    {
+     "op": "263457520184766465",
+     "tx": "a0af59f9babe0d35352b051adbde2a7c5c57780fd1b81def272b7e1fb52b1da4",
+     "time": "2026-02-22T01:20:09Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "299999.9999900",
+     "traced": "299999.9999900"
+    },
+    {
+     "op": "263458087120195585",
+     "tx": "7cfc90e43608c7db274735e09edce1bdd2c8a04a1f1a65aacf8433d14470cf4e",
+     "time": "2026-02-22T01:32:57Z",
+     "kind": "payment",
+     "from": "GALFQWBGD472N3N7DO7LPT7BRTLHAVJDH4KCTTUVEOVUS4VJQ47PJNSH",
+     "asset": "native",
+     "amount": "200609.8533000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263458185904836609",
+     "tx": "3dc89cc0f518092d82a30be45ebc7ff730239e9355d5352c5a5fac85cc45997e",
+     "time": "2026-02-22T01:35:08Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "299999.9999900",
+     "traced": "299999.9999900"
+    },
+    {
+     "op": "263459392790241281",
+     "tx": "172b2655fa0fe4c2700de8a8acdcaab1e31f7a89c9128a7a3454dba1c1ea603d",
+     "time": "2026-02-22T02:02:29Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "499999.9999900",
+     "traced": "499999.9999900"
+    },
+    {
+     "op": "263459830877585409",
+     "tx": "286e54db170f3b7e5c832f8c6b783f59b82c60982ffadfc71327b74480732205",
+     "time": "2026-02-22T02:12:51Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "499999.9999900",
+     "traced": "499999.9999900"
+    },
+    {
+     "op": "263460268963889153",
+     "tx": "5d1fd78ccf8951e02a1bd726edf9626e9d15e92d1ea54f57a69045fa0eeb761b",
+     "time": "2026-02-22T02:22:43Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "499999.9999900",
+     "traced": "499999.9999900"
+    },
+    {
+     "op": "263460810130178049",
+     "tx": "6426cce9a6ffacaf4203f48e6538bd5487bbe4f9d57b2ffa62ec9f9a3b4000dd",
+     "time": "2026-02-22T02:35:09Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "499999.9999900",
+     "traced": "499999.9999900"
+    },
+    {
+     "op": "263461140842229761",
+     "tx": "40b0f20b43126e69fa1c3e49999c21fc1adfab5fd0b9de94b3652d3efb7accc8",
+     "time": "2026-02-22T02:42:35Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "799999.9999900",
+     "traced": "799999.9999900"
+    },
+    {
+     "op": "263490243541045249",
+     "tx": "7942fa1257b26e03fcea50526432742757ea107e775245628480a004ad78c869",
+     "time": "2026-02-22T13:37:56Z",
+     "kind": "payment",
+     "from": "GDTSFMKTLD2WTQSOWK36QB4A5VTHI54Q67ZDSKAWULAKKN6QVX6LTHQC",
+     "asset": "native",
+     "amount": "26092.9149480",
+     "traced": "0.0000900"
+    }
+   ]
+  },
+  {
+   "address": "GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB",
+   "depth": 1,
+   "scope": {
+    "class": "review",
+    "reason": "active 108 days before the theft"
+   },
+   "received": {
+    "native": "450000.0000000"
+   },
+   "held": {
+    "native": "395044.8320800"
+   },
+   "receipt": [
+    {
+     "op": "263455995471282177",
+     "tx": "5a75d928b740a2863cc3d2e78de6f21488b6b713631559ccc3f56172f1bcef17",
+     "time": "2026-02-22T00:45:53Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "10000.0000000",
+     "traced": "10000.0000000"
+    },
+    {
+     "op": "263456047010770945",
+     "tx": "bb3f8d094784d021bd0734d50d1ab62b749f8f21b2d9fdd2a6cdfe5408b6639f",
+     "time": "2026-02-22T00:47:03Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263456128615395329",
+     "tx": "5fbcbf223502ddeb39b54453557294fa86b6b73bf4901efdd39a99f67af3f90f",
+     "time": "2026-02-22T00:48:50Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "100000.0000000",
+     "traced": "100000.0000000"
+    },
+    {
+     "op": "263456210219741185",
+     "tx": "20a153ee97738bd923ab1cfde659125d4103375efec67e8684493d47d199c61a",
+     "time": "2026-02-22T00:50:41Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263456291824230401",
+     "tx": "11839e5c6bfbbf218a9d7050894f300fd46092c70cd69c6b1b88dc10dddcb758",
+     "time": "2026-02-22T00:52:37Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "90000.0000000",
+     "traced": "90000.0000000"
+    }
+   ]
+  },
+  {
+   "address": "GDBIXGZ3EKI3M4DBM65ADLHVNYIOG7JXGOHW5DHUZQAXPORY3QNO2PNY",
+   "depth": 1,
+   "scope": {
+    "class": "infrastructure",
+    "reason": "listed in the public directory as exchange, memo-required",
+    "label": "ChangeNow"
+   },
+   "received": {
+    "native": "3920000.0000000"
+   },
+   "held": {
+    "native": "3920000.0000000"
+   },
+   "receipt": [
+    {
+     "op": "263456540932263937",
+     "tx": "b144615ed215c8d346a32861ab6d1c09e9ea3c5a2c6c4ec5b1d2b590359f745a",
+     "time": "2026-02-22T00:58:10Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "20000.0000000",
+     "traced": "20000.0000000"
+    },
+    {
+     "op": "263456665486090241",
+     "tx": "85cb77ece4754455600d789677f46906e49d3b1544a0fc899a16f38544eb0285",
+     "time": "2026-02-22T01:00:54Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "100000.0000000",
+     "traced": "100000.0000000"
+    },
+    {
+     "op": "263456824400080897",
+     "tx": "2088fe18eaf11d2b2651016da6961349c3d6fdb14f3e127f3c37eac1cf77de48",
+     "time": "2026-02-22T01:04:24Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263457241012002817",
+     "tx": "ca7c7aac081f92801144f77c409b1e3cf6b5ab343fc4a6f0f8d4ff3620fc657b",
+     "time": "2026-02-22T01:13:45Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263457451465424897",
+     "tx": "8ba33f9bd5aaf88fc5d8af970c2d2345d0cb6a457adf8838394cec0069adbeff",
+     "time": "2026-02-22T01:18:34Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263457679098634241",
+     "tx": "3613a274a433d5d3431f5909a395388cf5c00385cac6e5b2a52035a8388dbc59",
+     "time": "2026-02-22T01:23:46Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263458203084693505",
+     "tx": "ada9bdd29cce479f3a5a2dac9a1ddb3fe4d48f2b468cb4d1ed291b425bd82421",
+     "time": "2026-02-22T01:35:32Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263458396358000641",
+     "tx": "a5abcc2e4dd9beed3c91ec10c672f14aeabcf2eb80c09f7ebd1779ea624e5a5f",
+     "time": "2026-02-22T01:39:56Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263458885984862209",
+     "tx": "04c8f308f9886b87ca03865c70c148c781b195770a6b56af0c4ec869efcf7fb7",
+     "time": "2026-02-22T01:51:00Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263459044898742273",
+     "tx": "7a4f9dcc9e554f01ac0510618d3783ea80ebc1de738eea14416f18fd4bd5e234",
+     "time": "2026-02-22T01:54:37Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    },
+    {
+     "op": "263459448625942529",
+     "tx": "c9f9e8c3f7124d6bbb2d294b2a82ec2aab7ef6403e72fe5b6d09c3fb14f6cfd5",
+     "time": "2026-02-22T02:03:46Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263459586064502785",
+     "tx": "79e882d756207a693ee7c3b74a531ba1ac3643b4d4d465ff395ad0ebfe9462ee",
+     "time": "2026-02-22T02:07:09Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263459929661890561",
+     "tx": "042b7ee202a7296ddc998e56493688e8c81585b7bd972d0bbae26a752fa793e2",
+     "time": "2026-02-22T02:15:02Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263460359158468609",
+     "tx": "9f10b8ae0794ab97cc78e6fdfccf84d734e943e92d226fc867372aadb4d0c63b",
+     "time": "2026-02-22T02:24:48Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263460573906882561",
+     "tx": "0a3281f69869cd2499435cab722b7d39601669346390d410f25af071faefe04f",
+     "time": "2026-02-22T02:29:38Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263460719936487425",
+     "tx": "d82971aa140cec24a726133e47664382ef436b6bb3ed1b96d4ee8d9c6d68718b",
+     "time": "2026-02-22T02:33:05Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    },
+    {
+     "op": "263461304052662273",
+     "tx": "ccbbd9903db69bc21848e03c9e083a2c6dfe754ae7c8b27294bb13e54736bf81",
+     "time": "2026-02-22T02:46:18Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "300000.0000000",
+     "traced": "300000.0000000"
+    }
+   ]
+  },
+  {
+   "address": "GALFQWBGD472N3N7DO7LPT7BRTLHAVJDH4KCTTUVEOVUS4VJQ47PJNSH",
+   "depth": 1,
+   "scope": {
+    "class": "review",
+    "reason": "active 44 days before the theft"
+   },
+   "received": {
+    "native": "200000.0000000"
+   },
+   "held": {},
+   "receipt": [
+    {
+     "op": "263457932501659649",
+     "tx": "751a8890bf44e832b2d1d2c02a9717288bb5edcbcff391bcc1fd7409feea5456",
+     "time": "2026-02-22T01:29:27Z",
+     "kind": "payment",
+     "from": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+     "asset": "native",
+     "amount": "200000.0000000",
+     "traced": "200000.0000000"
+    }
+   ]
+  },
+  {
+   "address": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+   "depth": 2,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "1000006.5000000"
+   },
+   "held": {
+    "native": "0.0151914"
+   },
+   "receipt": [
+    {
+     "op": "263458593926901761",
+     "tx": "091d3a80b86eeecb8c0c442fc98dc805d0beffb814966c0f5dde498df4fb7876",
+     "time": "2026-02-22T01:44:21Z",
+     "kind": "create_account",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "native",
+     "amount": "1000006.5000000",
+     "traced": "1000006.5000000"
+    },
+    {
+     "op": "263458598221287425",
+     "tx": "f5c684455ea17cebb2ad47938437eb6ad73899639e90eba18c95bd876ee6ea0c",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "path_payment",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "1591.4739830",
+     "traced": "1591.4739830"
+    },
+    {
+     "op": "263458598221389825",
+     "tx": "0494c196bd9b91c368937a72dc741490a24e92eaa184b0baffc657a8ccd86cf2",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "path_payment",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "128388.9197218",
+     "traced": "128388.9197218"
+    },
+    {
+     "op": "263458598221398017",
+     "tx": "3fc3d56cd6c93e4d3bb83cf4d7be638a2d46039aed5af244563afc591089cb86",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "path_payment",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "1590.7472562",
+     "traced": "1590.7472562"
+    },
+    {
+     "op": "263458598221623297",
+     "tx": "a783edca0ab6ec492cf7280e2f70d5ca1246ae1405c963c9fcc6c76fc129e923",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "path_payment",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "12716.1064730",
+     "traced": "12716.1064730"
+    }
+   ]
+  },
+  {
+   "address": "CAOTMWRKNMV5GWSVOMWCTCM5ZZFEQFUSWNLCZXA2KAXD4YG5A4DIPNFT",
+   "depth": 2,
+   "scope": {
+    "class": "infrastructure",
+    "reason": "contract address: value held by a contract is shared state"
+   },
+   "received": {
+    "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN": "752151.2759341"
+   },
+   "held": {
+    "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN": "752151.2759341"
+   },
+   "receipt": [
+    {
+     "op": "263458654056935425",
+     "tx": "4012e2d140ea493de8d8abe5cc2ddd9e7d7f6661594d53fef5d0cfc26e1c7f0b",
+     "time": "2026-02-22T01:45:46Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263458782905708545",
+     "tx": "2358747803890d04f4316e28134b4bb749b7a88c54185a8002f0493164d6f485",
+     "time": "2026-02-22T01:48:41Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263458993359290369",
+     "tx": "73e820de68bca791504f4ba568d0ebe5b50a23120f6ceb1a0ae79d5d065136ab",
+     "time": "2026-02-22T01:53:27Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263459122208366593",
+     "tx": "70935d70ca2c4cedef12140995d4ec696274211960aee2170cd6b221e991bd67",
+     "time": "2026-02-22T01:56:25Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263459311186808833",
+     "tx": "48bc8348d38dfba011e3e2ac04a7908832d977f0e35cf92e8e1b63b674a1f94f",
+     "time": "2026-02-22T02:00:38Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263459487282294785",
+     "tx": "6fbf04a324310dcb65a47405a6f8570b62ce654511cc20884f438c1143469cfd",
+     "time": "2026-02-22T02:04:50Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "67017.3350805",
+     "traced": "41532.1147618"
+    },
+    {
+     "op": "263459671966011393",
+     "tx": "6a372785cebd5b409d758e28d0da58094579099931c304a0994a328bd70253cb",
+     "time": "2026-02-22T02:09:10Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263459796518105089",
+     "tx": "d8f0a08cdaef5ca8b5cc6986278fff2b3b9ab902d806c7ed038541af7aad7398",
+     "time": "2026-02-22T02:12:04Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263459959727718401",
+     "tx": "ecfb6908b11bb5c3af2d70c7f8f3bc5e3c1e2d2cc4233a2c1827844f378c2b87",
+     "time": "2026-02-22T02:15:43Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "48533.7905363"
+    },
+    {
+     "op": "263460131525607425",
+     "tx": "f2c8d6c2f486a30a09fbe5c4f3bb3099e52b5845f0bc885263f5ce0262463cc5",
+     "time": "2026-02-22T02:19:39Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263460277554814977",
+     "tx": "978f43b9d113f4494894533660bfc94b6f90c186447e680202c71c808f310e53",
+     "time": "2026-02-22T02:22:55Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263460488007876609",
+     "tx": "01c7f1bc8c7d734d41c8946f9d74d32b71a312f8fea5890e822659ee61653124",
+     "time": "2026-02-22T02:27:42Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263460745706074113",
+     "tx": "150d8fb94b176c11acd3dcce9c3c7cde6d642ff93483af58b68f921f69a7d321",
+     "time": "2026-02-22T02:33:40Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "50000.0000000",
+     "traced": "50000.0000000"
+    },
+    {
+     "op": "263460926094356481",
+     "tx": "8b80a46e062cebe47026b6e1e0b2caa0fed947b5d4e638c92d721b6f416c6882",
+     "time": "2026-02-22T02:37:44Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "43458.1048344",
+     "traced": "35393.4030488"
+    },
+    {
+     "op": "263461329822416897",
+     "tx": "b648a653eb1f97fa441923d48fa70fb9a301308f18cbb491206fc8dece0b6383",
+     "time": "2026-02-22T02:46:53Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "40000.0000000",
+     "traced": "40000.0000000"
+    },
+    {
+     "op": "263461493030424577",
+     "tx": "f383fedb28dae42a6d8d8aab77de81d0645c67e57d3f6bc10683f659d229cce6",
+     "time": "2026-02-22T02:50:36Z",
+     "kind": "contract_transfer",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "36691.9675872",
+     "traced": "36691.9675872"
+    }
+   ]
+  },
+  {
+   "address": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+   "depth": 2,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "500926.2982841"
+   },
+   "held": {
+    "native": "0.0143413"
+   },
+   "receipt": [
+    {
+     "op": "263458684120952833",
+     "tx": "0a92fb6ca822bec2f5e2b8c276711152721b479a95971a0414b177724d571b10",
+     "time": "2026-02-22T01:46:26Z",
+     "kind": "create_account",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "native",
+     "amount": "500926.2982841",
+     "traced": "500926.2982841"
+    },
+    {
+     "op": "263458688415576065",
+     "tx": "3d57f3c29162f5172341b0abb0519dff5be1b97693b3e50088c966ced711aa73",
+     "time": "2026-02-22T01:46:33Z",
+     "kind": "path_payment",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "7987.9754810",
+     "traced": "7987.9754810"
+    },
+    {
+     "op": "263458688416112641",
+     "tx": "df450a211bdffd32dd02f4283acdbe926a23cea22d6c33f96332fea81bd48b0a",
+     "time": "2026-02-22T01:46:33Z",
+     "kind": "path_payment",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "58545.6132858",
+     "traced": "58545.6132858"
+    },
+    {
+     "op": "263458688416305153",
+     "tx": "b7cbf73cf4ecb0656c32a806f8300500fb45337e5408aaf7d6134ec7f9bb5ed7",
+     "time": "2026-02-22T01:46:33Z",
+     "kind": "path_payment",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "1589.1988344",
+     "traced": "1589.1988344"
+    }
+   ]
+  },
+  {
+   "address": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+   "depth": 2,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "999006.5000000"
+   },
+   "held": {
+    "native": "0.0143113"
+   },
+   "receipt": [
+    {
+     "op": "263459611834351617",
+     "tx": "a7aabdc0fa15353692f9868bceb7333edd1e07ec84d44d7ce186161c853c76ec",
+     "time": "2026-02-22T02:07:45Z",
+     "kind": "create_account",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "native",
+     "amount": "999006.5000000",
+     "traced": "999006.5000000"
+    },
+    {
+     "op": "263459616129155073",
+     "tx": "d928596297168996a99cbbcd94fae46352fbabea53bace532743ec8767fed5dc",
+     "time": "2026-02-22T02:07:51Z",
+     "kind": "path_payment",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "9534.8875610",
+     "traced": "9534.8875610"
+    },
+    {
+     "op": "263459616129732609",
+     "tx": "dc7887748f3c7441cacb5819899e6cf98c538f5b31c907198c7b96712c766909",
+     "time": "2026-02-22T02:07:51Z",
+     "kind": "path_payment",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "138998.9029753",
+     "traced": "138998.9029753"
+    }
+   ]
+  },
+  {
+   "address": "GCJOPSQNJDUYMWVJ3U7LYWWHM4N7NPWNF3RTOHB76PA67NH6DLWODES4",
+   "depth": 2,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "500006.5000000"
+   },
+   "held": {
+    "native": "500006.5000000"
+   },
+   "receipt": [
+    {
+     "op": "263460423582498817",
+     "tx": "a9c3a68d47975beab4d7e26da1bf9bb305fd3c7f1d2de68b2b03104edb6211bf",
+     "time": "2026-02-22T02:26:15Z",
+     "kind": "create_account",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "native",
+     "amount": "500006.5000000",
+     "traced": "500006.5000000"
+    }
+   ]
+  },
+  {
+   "address": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+   "depth": 2,
+   "scope": {
+    "class": "attacker",
+    "reason": "new account funded with traced value"
+   },
+   "received": {
+    "native": "500006.5000000"
+   },
+   "held": {
+    "native": "0.0001800"
+   },
+   "receipt": [
+    {
+     "op": "263460522367090689",
+     "tx": "1622043bf579f540571cbeae7175b016457c8bb36d30219013954508ae0d1421",
+     "time": "2026-02-22T02:28:29Z",
+     "kind": "create_account",
+     "from": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+     "asset": "native",
+     "amount": "500006.5000000",
+     "traced": "500006.5000000"
+    },
+    {
+     "op": "263460526662381569",
+     "tx": "064e6cf77c5c70df0f60b56680dce3597cc417127e0bbfb61ee90e9eaf5a6a08",
+     "time": "2026-02-22T02:28:35Z",
+     "kind": "path_payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "785.8122496",
+     "traced": "785.8122496"
+    },
+    {
+     "op": "263460526662565889",
+     "tx": "c622f3c2c1049ff89d21971b7cf1e511301ba44c8c7d2f1e2ec51546723ebf3b",
+     "time": "2026-02-22T02:28:35Z",
+     "kind": "path_payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "67979.3894166",
+     "traced": "67979.3894166"
+    },
+    {
+     "op": "263460526662848513",
+     "tx": "ec37397547595b4d6305f92b4eda21c63ff745fd18e5234c062d69d5716c19c4",
+     "time": "2026-02-22T02:28:35Z",
+     "kind": "path_payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "783.0294638",
+     "traced": "783.0294638"
+    },
+    {
+     "op": "263460526663020545",
+     "tx": "e83a7ab3589ab3820be1487e33ac929e3447e40062e0c43af4ac5f8972b36dba",
+     "time": "2026-02-22T02:28:35Z",
+     "kind": "path_payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "782.8609275",
+     "traced": "782.8609275"
+    },
+    {
+     "op": "263460526663053313",
+     "tx": "f1404fd801904c90c962eec9402383ccd9c29fa5395bcc3e55d0dda879953d0a",
+     "time": "2026-02-22T02:28:35Z",
+     "kind": "path_payment",
+     "from": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
+     "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "amount": "7826.3097759",
+     "traced": "7826.3097759"
+    }
+   ]
+  },
+  {
+   "address": "CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ",
+   "depth": 3,
+   "scope": {
+    "class": "infrastructure",
+    "reason": "contract address: value held by a contract is shared state",
+    "label": "StellarBroker Router"
+   },
+   "received": {
+    "native": "220068.7717592"
+   },
+   "held": {
+    "native": "220068.7717592"
+   },
+   "receipt": [
+    {
+     "op": "263458598221836289",
+     "tx": "86a3d5c20240b4dad0eb1277208793d34d275108bab1af1a70c9cf0227a118a3",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "contract_transfer",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "native",
+     "amount": "20000.0000000",
+     "traced": "20000.0000000"
+    },
+    {
+     "op": "263458598221873153",
+     "tx": "16a78ca5f57d50d270ffc84b6a749bdb15592c19c90ebd55358d80633ba1459c",
+     "time": "2026-02-22T01:44:26Z",
+     "kind": "contract_transfer",
+     "from": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
+     "asset": "native",
+     "amount": "70000.0000000",
+     "traced": "70000.0000000"
+    },
+    {
+     "op": "263458688416530433",
+     "tx": "6e23200ba36333476ed3fc7ed2f21405ae802872a0f97fd29770449f75854c9d",
+     "time": "2026-02-22T01:46:33Z",
+     "kind": "contract_transfer",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "native",
+     "amount": "65119.5737764",
+     "traced": "65119.5737764"
+    },
+    {
+     "op": "263458688416776193",
+     "tx": "ac79a3f28b1ef2301e6b8f30a2b8e51333fa0ceec4436dde5801bec8c8b8aa6e",
+     "time": "2026-02-22T01:46:33Z",
+     "kind": "contract_transfer",
+     "from": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
+     "asset": "native",
+     "amount": "5009.1979828",
+     "traced": "5009.1979828"
+    },
+    {
+     "op": "263459616130174977",
+     "tx": "3cacae7198335d86d7374a8a0215eda83822dab7f472047b3f6b974602993a04",
+     "time": "2026-02-22T02:07:51Z",
+     "kind": "contract_transfer",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "native",
+     "amount": "49950.0000000",
+     "traced": "49950.0000000"
+    },
+    {
+     "op": "263459616130224129",
+     "tx": "de5e3069b5345231c988a13f34c468c421688ecaf6189c9e63ac4b9088f7e11e",
+     "time": "2026-02-22T02:07:51Z",
+     "kind": "contract_transfer",
+     "from": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
+     "asset": "native",
+     "amount": "9990.0000000",
+     "traced": "9990.0000000"
+    }
+   ]
+  }
+ ],
+ "freeze": [
+  "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
+  "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
+  "GCJOPSQNJDUYMWVJ3U7LYWWHM4N7NPWNF3RTOHB76PA67NH6DLWODES4"
+ ],
+ "notify": [
+  "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+  "GDBIXGZ3EKI3M4DBM65ADLHVNYIOG7JXGOHW5DHUZQAXPORY3QNO2PNY",
+  "CAOTMWRKNMV5GWSVOMWCTCM5ZZFEQFUSWNLCZXA2KAXD4YG5A4DIPNFT",
+  "CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ"
+ ],
+ "review": [
+  "GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB"
+ ],
+ "upgrade": {
+  "keysToFreezeHex": [
+   "00000000000000005dfad17a9b94fb141650268b7d5b8601fb43dba8f1d1009e01694bf827c85c2d",
+   "000000000000000026382ffefe59a4c26121b81876ca741a601ad91d1bc3627aa21af253719ea806",
+   "000000000000000092e7ca0d48e9865aa9dd3ebc5ac7671bf6becd2ee3371c3ff3c1efb4fe1aece1"
+  ],
+  "configSettingEntryBase64": "AAAAEgAAAAMAAAAoAAAAAAAAAABd+tF6m5T7FBZQJot9W4YB+0PbqPHRAJ4BaUv4J8hcLQAAACgAAAAAAAAAACY4L/7+WaTCYSG4GHbKdBpgGtkdG8NieqIa8lNxnqgGAAAAKAAAAAAAAAAAkufKDUjphlqp3T68WsdnG/a+zS7jNxw/88HvtP4a7OEAAAAA"
+ }
+}
