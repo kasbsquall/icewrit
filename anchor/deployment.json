@@ -1,0 +1,14 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "contractId": "CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF",
+  "wasmSha256": "bcf025ccc6b66d54979d7652b79b7f3656c715c26e84dadea0c266ab38e14e4d",
+  "author": "GBDJTKKQXXNUEE7W2EFXPBYZQTPT5EENL33PP6MSVGUJ2MJ46PYJIG6C",
+  "deployedOn": "2026-12-16",
+  "deployTx": "c03cfa97e329e9ae5df6502bd33f72cec11b3947ce07f65378439fe0ccea64c4",
+  "anchors": [
+    { "case": "yieldblox", "id": "fd88cebb272d09c6bb4cfc52841d8a18c4d3c97468f62af288fc3a43c2ca2e88", "tx": "042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb" },
+    { "case": "mercado-bitcoin", "id": "9bbd7fce17a3f690d0eb7fd89d23c3ce9e57b4f54648459ce7c3b7f4cf036d89", "tx": "380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5" }
+  ]
+}

@@ -6,6 +6,7 @@
 - Type check: `npm run typecheck`.
 - CLI: `npm run icewrit -- <trace|verify|slp> ...` (see README).
 - Freeze desk (web): `npm run web`, then http://127.0.0.1:5177. Production build: `npm run web:build` (output in `dist-web/`).
+- On-chain anchor check: `npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/deployment.json` (testnet contract in `anchor/deployment.json`; redeploy with `anchor/deploy.sh`).
 - Freeze drill on a local network: `npm run drill` (needs Docker; see `drill/drill.ts`).
 - No environment variables, secrets, wallets or funded accounts are needed.
 

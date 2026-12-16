@@ -74,6 +74,29 @@ DRILL PASSED: frozen account blocked, everyone else unaffected.
 
 The transcript of the last run is in `drill/last-run.txt`.
 
+## On chain
+
+The anchor contract (`anchor/`, Rust, soroban-sdk 30) is deployed on testnet: [`CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF`](https://stellar.expert/explorer/testnet/contract/CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF).
+
+It takes the ledger keys of a proposal and one receipt hash per key, rebuilds the CAP-77 `ConfigSettingEntry` from the keys on chain, and stores the record under `sha256(entry || receipt hashes)`. The id comes from the content, so a validator who holds a proposal file recomputes it and compares one value. A proposal with a key that has no receipt is refused, and a record never changes. The contract does not judge a trace (it cannot replay ledger history); that is `icewrit verify`.
+
+Both packaged proposals are anchored:
+
+| Proposal | Record id | Transaction | Entry hash the contract computed |
+|---|---|---|---|
+| YieldBlox | `fd88cebb…2e88` | [`042e02f6…c7cb`](https://stellar.expert/explorer/testnet/tx/042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb) | `dfda0aa8…eb57`, the sha256 of the SLP-0006 entry |
+| Mercado Bitcoin | `9bbd7fce…6d89` | [`380d6e30…24a5`](https://stellar.expert/explorer/testnet/tx/380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5) | `a1b2bc55…b045`, the sha256 of the SLP-0008 entry |
+
+Check it yourself (reads the contract with a simulated call; nothing is signed):
+
+```bash
+npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/deployment.json
+```
+
+Expected last line: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal (3 keys, 3 receipts, ...)`. Edit a receipt in the file and the id changes, so the same command answers `NOT ANCHORED`.
+
+Testnet is reset from time to time. `anchor/deploy.sh` rebuilds, redeploys and re-anchors; the ids above are from 16 Dec 2026 (`anchor/deployment.json`).
+
 ## What the YieldBlox replay shows
 
 From the single borrow transaction, within the 24 hours after the exploit:
@@ -125,6 +148,7 @@ It lists the keys the later trace adds and the ones it drops.
 
 | Stellar feature | Where | Evidence |
 |---|---|---|
+| Soroban contract on testnet | `anchor/src/lib.rs` | contract `CDNBB4LM…`, 7 tests, two anchored proposals |
 | CAP-77 frozen ledger keys (Protocol 26) | `src/xdr.ts`, `src/proposal.ts` | byte-identical to SLP-0006 and SLP-0008 (`test/xdr.test.ts`) |
 | Stellar Asset Contract transfers | `src/ledger.ts` (`invoke_host_function` balance changes) | the 61.2M XLM borrow from the Blend pool contract is the YieldBlox seed |
 | Path payments on the Stellar DEX | `src/trace.ts` | 752,151 USDC traced through swaps |

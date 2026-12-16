@@ -13,7 +13,7 @@ const USAGE = `icewrit trace  --tx <hash> [--tx <hash>...] --until <ISO time> --
                [--min-native 50000] [--min-other 5000] [--max-depth 3]
 icewrit verify <proposal.json> --snapshot <dir> [--online]
 icewrit slp    <proposal.json> --title <text> [--out <file>]
-icewrit anchor <proposal.json> [--deployment anchor/deployment.json]
+icewrit anchor <proposal.json> [--deployment anchor/deployment.json] [--args]
 icewrit diff   <earlier.json> <later.json>`;
 
 function short(address: string): string {
@@ -97,10 +97,15 @@ interface Deployment {
 
 /** Prints the digest that goes on chain; with --deployment, checks it against the contract. */
 async function runAnchor(args: string[]): Promise<void> {
-  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { deployment: { type: "string" } } });
+  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { deployment: { type: "string" }, args: { type: "boolean", default: false } } });
   const file = positionals[0];
   if (!file) throw new Error(USAGE);
   const digest = anchorDigest(JSON.parse(readFileSync(file, "utf8")) as Proposal);
+  if (values.args) {
+    // One line for anchor/deploy.sh: id, then the two JSON arguments of the contract call.
+    console.log([digest.id, JSON.stringify(digest.keys), JSON.stringify(digest.receipts)].join("|"));
+    return;
+  }
   console.log(`id        ${digest.id}\nentry     ${digest.entry}`);
   digest.keys.forEach((key, index) => console.log(`key ${index + 1}     ${key}\nreceipt ${index + 1} ${digest.receipts[index]}`));
   if (!values.deployment) return;
