@@ -2,7 +2,7 @@
 
 ## How to run
 
-- Node >= 22.12. `npm install`, then `npm test` (31 tests, offline, about 3 seconds).
+- Node >= 22.12. `npm install`, then `npm test` (39 tests, offline, about 3 seconds).
 - Type check: `npm run typecheck`.
 - CLI: `npm run icewrit -- <trace|verify|slp> ...` (see README).
 - Freeze desk (web): `npm run web`, then http://127.0.0.1:5177. Production build: `npm run web:build` (output in `dist-web/`).
@@ -17,8 +17,12 @@
 - `src/scope.ts` blast-radius classification.
 - `src/proposal.ts` proposal builder and verifier.
 - `src/slp.ts` SLP draft renderer.
-- `src/source.ts` HTTP with on-disk snapshots; offline mode throws on a missing response.
-- `web/` freeze desk (Vite, plain TypeScript, hand-drawn SVG graph). `web/src/check.ts` is an independent browser encoder used to cross-check the stored entry.
+- `src/net.ts` Horizon and directory URLs, the `JsonSource` interface and the fetch with retries (Node and browser).
+- `src/source.ts` on-disk snapshots; offline mode throws on a missing response.
+- `src/assemble.ts` sorts traced accounts into freeze, notify and review.
+- `src/anchor.ts` digest of a proposal for the on-chain anchor and the check against the contract.
+- `anchor/` Soroban contract (Rust, soroban-sdk 30) that records a traced proposal on chain. Tests: `cd anchor && cargo test` (on Windows run it in WSL or Linux; the GNU linker rejects the test cdylib).
+- `web/` freeze desk (Vite, plain TypeScript, hand-drawn SVG graph). `web/src/check.ts` is an independent browser encoder used to cross-check the stored entry. `web/src/live.ts` runs the trace engine in the browser against Horizon.
 - `drill/drill.ts` votes a proposal on a local stellar-core and checks that the frozen account is blocked.
 - `cases/<incident>/` snapshot of public ledger data, stored proposal and SLP draft.
 

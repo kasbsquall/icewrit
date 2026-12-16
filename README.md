@@ -52,6 +52,8 @@ npm run web
 
 Then open http://127.0.0.1:5177. No wallet or account. The desk re-encodes each `ConfigSettingEntry` in the browser with a second encoder (`web/src/check.ts`) and compares it with the entry published in the SLP.
 
+The third tab, **Trace a transaction**, runs the trace live: paste one or more mainnet transaction hashes and the same engine (`src/trace.ts`) reads Horizon from the browser. With the YieldBlox hash it reaches the entry of SLP-0006 in about 9 seconds and 58 requests (measured on 16 Dec 2026; the two real incidents are one click away as examples).
+
 Run the freeze drill on a local network (needs Docker; the first start takes about 8 minutes while Horizon syncs):
 
 ```bash
