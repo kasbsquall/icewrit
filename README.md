@@ -4,6 +4,8 @@
 
 Since Protocol 26, validators can vote to freeze ledger entries (CAP-77). The vote is on a short proposal, an SLP, that carries the list of keys. They have done it twice: [SLP-0006](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0006.md) (YieldBlox, 61.2M XLM borrowed against a manipulated oracle) and [SLP-0008](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0008.md) (Mercado Bitcoin hot wallet). SLP-0006 (created 7 May 2026) moved a block that tier-1 validators already held at the overlay layer into network configuration; SLP-0008 was filed on the day of the theft. In both, the key list and its rationale were written by the people answering the incident. Icewrit is for them and for the validators who decide what to vote: it makes the list reproducible, and it shows what was left out and why. SLP-0006 names the risk itself: *"freezing an account entry that is not in scope for this incident response"*.
 
+**Live desk:** https://kasbsquall.github.io/icewrit/ (both incidents, plus a live trace that runs in your browser against public Horizon; nothing to install, no wallet).
+
 Given the theft transactions and its default parameters (3 hops, 50,000 XLM), Icewrit derives the exact upgrade entry validators voted in both cases, byte for byte.
 
 | Incident | Input | Icewrit output | What validators voted |

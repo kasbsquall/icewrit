@@ -261,7 +261,7 @@ function liveStatus(): string {
 function renderTraceForm(): void {
   const isRunning = live.status === "running";
   const examples = EXAMPLES.map(
-    (example, index) => `<button type="button" class="ghost" data-example="${index}"${isRunning ? " disabled" : ""}>${escapeHtml(example.name)}, ${plural(example.hashes.length, "hash")}</button>`,
+    (example, index) => `<button type="button" class="ghost" data-example="${index}"${isRunning ? " disabled" : ""}>${escapeHtml(example.name)}, ${example.hashes.length} ${example.hashes.length === 1 ? "hash" : "hashes"}</button>`,
   ).join("");
   const steps: Array<[IconName, string, string]> = [
     ["path", "Follow", `Every transfer out of the theft is replayed in ledger order, up to ${LIVE_PARAMS.maxDepth} hops, with the stolen value leaving first.`],
