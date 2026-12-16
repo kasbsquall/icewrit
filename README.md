@@ -44,6 +44,14 @@ Render the SLP draft:
 npm run icewrit -- slp cases/yieldblox/proposal.json --title "Freeze YieldBlox Exploit Stellar Accounts"
 ```
 
+Open the freeze desk, the web view of both incidents (money flow by hop, the keys to freeze with their trace receipts, and the accounts set aside for the operator or for review):
+
+```bash
+npm run web
+```
+
+Then open http://127.0.0.1:5177. No wallet or account. The desk re-encodes each `ConfigSettingEntry` in the browser with a second encoder (`web/src/check.ts`) and compares it with the entry published in the SLP.
+
 Run the freeze drill on a local network (needs Docker; the first start takes about 8 minutes while Horizon syncs):
 
 ```bash

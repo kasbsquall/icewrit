@@ -1,0 +1,43 @@
+import type { Proposal } from "../../src/types.ts";
+import yieldblox from "../../cases/yieldblox/proposal.json" with { type: "json" };
+import mercadoBitcoin from "../../cases/mercado-bitcoin/proposal.json" with { type: "json" };
+
+export interface IncidentCase {
+  id: string;
+  title: string;
+  date: string;
+  proposal: Proposal;
+  /** The limits proposal validators voted, and the ConfigSettingEntry it publishes. */
+  slp: { name: string; url: string; entryBase64: string };
+  verifyCommand: string;
+}
+
+const SLP_BASE = "https://github.com/stellar/stellar-protocol/blob/master/limits";
+
+export const CASES: IncidentCase[] = [
+  {
+    id: "yieldblox",
+    title: "YieldBlox exploit",
+    date: "22 Feb 2026",
+    proposal: yieldblox as unknown as Proposal,
+    slp: {
+      name: "SLP-0006",
+      url: `${SLP_BASE}/slp-0006.md`,
+      entryBase64:
+        "AAAAEgAAAAMAAAAoAAAAAAAAAABd+tF6m5T7FBZQJot9W4YB+0PbqPHRAJ4BaUv4J8hcLQAAACgAAAAAAAAAACY4L/7+WaTCYSG4GHbKdBpgGtkdG8NieqIa8lNxnqgGAAAAKAAAAAAAAAAAkufKDUjphlqp3T68WsdnG/a+zS7jNxw/88HvtP4a7OEAAAAA",
+    },
+    verifyCommand: "npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot cases/yieldblox/snapshot",
+  },
+  {
+    id: "mercado-bitcoin",
+    title: "Mercado Bitcoin hot wallet",
+    date: "2 Nov 2026",
+    proposal: mercadoBitcoin as unknown as Proposal,
+    slp: {
+      name: "SLP-0008",
+      url: `${SLP_BASE}/slp-0008.md`,
+      entryBase64: "AAAAEgAAAAEAAAAoAAAAAAAAAADviKPIc2AO4maK4edspk6Da70znB9LlfIl5RUHKyqZmQAAAAA=",
+    },
+    verifyCommand: "npm run icewrit -- verify cases/mercado-bitcoin/proposal.json --snapshot cases/mercado-bitcoin/snapshot",
+  },
+];
