@@ -1,0 +1,12 @@
+Local network: stellar-core v30.0.0, protocol 30
+
+1. Voting the packaged proposal (cases/yieldblox/proposal.json)
+   ConfigSettingEntry sha256 dfda0aa87e1a96d703544045abb569830933aebf5425e5f10341d8fbcd36eb57
+   stellar-core reports 3 of 3 proposal keys as frozen
+
+2. Stand-in attacker GCORMD473WAUHVFHQKRUTGDPRKI7UWPOLZQLJCXWI7YDJ6FEC453LF3Y
+   payment before the freeze: applied (0c5aadfdfe4666e0688be0efa5ccbcc700661edbd572ff6600f6fbd42820d8a5)
+   payment after the freeze:  rejected {"transaction":"tx_frozen_key_accessed"}
+   bystander payment:         applied (ea5811ad44cf6cc13b7ffa39a69db7ee4efc499ff5169fa0e3c2b7424e1df7ae)
+
+DRILL PASSED: frozen account blocked, everyone else unaffected.

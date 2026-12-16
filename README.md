@@ -44,6 +44,26 @@ Render the SLP draft:
 npm run icewrit -- slp cases/yieldblox/proposal.json --title "Freeze YieldBlox Exploit Stellar Accounts"
 ```
 
+Run the freeze drill on a local network (needs Docker; the first start takes about 8 minutes while Horizon syncs):
+
+```bash
+npm run drill
+```
+
+It starts `stellar/quickstart` (stellar-core 30), sends the stored YieldBlox `ConfigSettingEntry` through stellar-core's own upgrade path (`get-settings-upgrade-txs`, then the validator vote), and reads the frozen keys back from core. Then it freezes a stand-in attacker account created on that network and repeats a payment that worked before the vote:
+
+```text
+1. Voting the packaged proposal (cases/yieldblox/proposal.json)
+   stellar-core reports 3 of 3 proposal keys as frozen
+2. Stand-in attacker
+   payment before the freeze: applied
+   payment after the freeze:  rejected {"transaction":"tx_frozen_key_accessed"}
+   bystander payment:         applied
+DRILL PASSED: frozen account blocked, everyone else unaffected.
+```
+
+The transcript of the last run is in `drill/last-run.txt`.
+
 ## What the YieldBlox replay shows
 
 From the single borrow transaction, within the 24 hours after the exploit:

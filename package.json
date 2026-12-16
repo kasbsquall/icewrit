@@ -9,6 +9,7 @@
   "scripts": {
     "icewrit": "tsx src/cli.ts",
     "test": "vitest run",
+    "drill": "tsx drill/drill.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": { "@stellar/stellar-sdk": "17.4.0" },
