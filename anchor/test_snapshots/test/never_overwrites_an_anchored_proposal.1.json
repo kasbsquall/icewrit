@@ -19,9 +19,6 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
                 },
                 {
-                  "bytes": "0909090909090909090909090909090909090909090909090909090909090909"
-                },
-                {
                   "vec": [
                     {
                       "bytes": "0000000000000000ef88a3c873600ee2668ae1e76ca64e836bbd339c1f4b95f225e515072b2a9999"
@@ -64,10 +61,10 @@
               "key": {
                 "vec": [
                   {
-                    "symbol": "Proposal"
+                    "symbol": "Record"
                   },
                   {
-                    "bytes": "0909090909090909090909090909090909090909090909090909090909090909"
+                    "bytes": "714937606e5686a56afecf49de14ab4799b5af752c41dc8769624c794f94faf1"
                   }
                 ]
               },

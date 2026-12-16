@@ -18,7 +18,7 @@
    "address": "GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC",
    "depth": 0,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value",
     "label": "YieldBlox Attacker"
    },
@@ -45,7 +45,7 @@
    "address": "GATDQL767ZM2JQTBEG4BQ5WKOQNGAGWZDUN4GYT2UINPEU3RT2UAMVZH",
    "depth": 1,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {
@@ -720,7 +720,7 @@
    "address": "GCFN4VC3UK6H34FW3LIHNUNOREUPKAUUETS7CZ745LNNNNHHLIABP5DU",
    "depth": 2,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {
@@ -962,7 +962,7 @@
    "address": "GA4OJW7EPKUXPJDVAMTMISU7IIQH5F4L2OJ7PATSQBJQQDB63Y5DHW5G",
    "depth": 2,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {
@@ -1018,7 +1018,7 @@
    "address": "GDIORU5S4DNVOHOHP4ZFRTGQOC3G7ILWSE3G6MOVZL3XSML5PHJ6LUBM",
    "depth": 2,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {
@@ -1064,7 +1064,7 @@
    "address": "GCJOPSQNJDUYMWVJ3U7LYWWHM4N7NPWNF3RTOHB76PA67NH6DLWODES4",
    "depth": 2,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {
@@ -1090,7 +1090,7 @@
    "address": "GB43JPPHILEK3PLZ4YU7CIJKB5F6WRZYG5NG2PWPHLE4TKI7KZGWCRMY",
    "depth": 2,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {

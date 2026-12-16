@@ -24,7 +24,7 @@
    "address": "GDXYRI6IONQA5YTGRLQ6O3FGJ2BWXPJTTQPUXFPSEXSRKBZLFKMZSOLP",
    "depth": 0,
    "scope": {
-    "class": "attacker",
+    "class": "candidate",
     "reason": "new account funded with traced value"
    },
    "received": {

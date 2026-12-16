@@ -46,6 +46,7 @@ function outOfScopeLine(account: TracedAccount): string {
 export function renderSlpDraft(proposal: Proposal, title: string): string {
   const byAddress = new Map(proposal.accounts.map((account) => [account.address, account]));
   const pick = (addresses: string[]) => addresses.map((address) => byAddress.get(address)!);
+  const labels = [...new Set(proposal.accounts.map((account) => account.scope.label).filter((label): label is string => Boolean(label)))];
   const notify = pick(proposal.notify);
   const review = pick(proposal.review);
   return [
@@ -87,6 +88,15 @@ export function renderSlpDraft(proposal: Proposal, title: string): string {
     "",
     ...(notify.length ? ["Shared infrastructure, notify the operator:", "", ...notify.map(outOfScopeLine), ""] : []),
     ...(review.length ? ["Accounts that predate the theft, for human review:", "", ...review.map(outOfScopeLine), ""] : []),
+    "## Reviewer inputs",
+    "",
+    "The key list follows from these choices. Change any of them and trace again to see what moves:",
+    "",
+    `- Theft transactions: ${proposal.params.seedTxs.join(", ")}`,
+    `- Trace end: ${proposal.params.until}`,
+    `- Followed: ${proposal.params.minNative} XLM or more (${proposal.params.minOther} units of another asset), up to ${proposal.params.maxDepth} hops`,
+    `- Directory labels relied on (stellar.expert, off chain): ${labels.length ? labels.join(", ") : "none"}`,
+    "",
     "## Verification",
     "",
     "Every key above carries a trace receipt. Reviewers can re-derive all of them from public ledger data before voting:",
@@ -94,6 +104,10 @@ export function renderSlpDraft(proposal: Proposal, title: string): string {
     "```",
     "icewrit verify proposal.json --snapshot <dir> --online",
     "```",
+    "",
+    "## Sign-off",
+    "",
+    "Icewrit prepares this draft; it does not attribute accounts to a person. Confirmed in scope by: (name and organisation of the reviewer)",
     "",
   ].join("\n");
 }

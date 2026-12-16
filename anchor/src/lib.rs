@@ -1,10 +1,14 @@
-//! Icewrit anchor: a public record that a freeze proposal was traced before it was voted.
+//! Icewrit anchor: a public commitment to a traced freeze proposal.
 //!
-//! `anchor` stores, under the hash of a proposal, the ledger keys it asks validators to
-//! freeze and one receipt hash per key. The contract rebuilds the CAP-77
-//! `ConfigSettingEntry` from those keys on chain, so a validator compares a single hash
-//! with the entry in the SLP. "No key without a trace" is enforced here too: a proposal
-//! with a key that has no receipt cannot be anchored.
+//! `anchor` takes the ledger keys a proposal asks validators to freeze and one receipt hash
+//! per key. The contract rebuilds the CAP-77 `ConfigSettingEntry` from the keys on chain and
+//! stores the record under `sha256(entry || receipt_1 || ... || receipt_n)`. The id is derived
+//! from the content, so nobody can file a record under an id of their choosing, and a
+//! validator who holds the proposal file recomputes the same id and compares one value.
+//!
+//! The contract cannot replay ledger history, so it does not judge a trace. It guarantees
+//! three things: every key has a receipt, the entry hash is the one these keys encode to,
+//! and a record never changes after it is written. Re-deriving the receipts is `icewrit verify`.
 #![no_std]
 
 use soroban_sdk::{contract, contracterror, contractevent, contractimpl, contracttype, Address, Bytes, BytesN, Env, Vec};
@@ -41,13 +45,13 @@ pub struct Record {
 
 #[contracttype]
 pub enum DataKey {
-    Proposal(BytesN<32>),
+    Record(BytesN<32>),
 }
 
 #[contractevent]
 pub struct Anchored {
     #[topic]
-    pub proposal: BytesN<32>,
+    pub id: BytesN<32>,
     pub entry_hash: BytesN<32>,
     pub keys: u32,
 }
@@ -68,6 +72,15 @@ fn entry_xdr(env: &Env, keys: &Vec<Bytes>) -> Bytes {
     out
 }
 
+/// Content id of a record: the entry and every receipt hash, in order.
+fn record_id(env: &Env, entry: &Bytes, receipts: &Vec<BytesN<32>>) -> BytesN<32> {
+    let mut preimage = entry.clone();
+    for receipt in receipts.iter() {
+        preimage.extend_from_array(&receipt.to_array());
+    }
+    env.crypto().sha256(&preimage).to_bytes()
+}
+
 #[contract]
 pub struct IcewritAnchor;
 
@@ -79,8 +92,14 @@ impl IcewritAnchor {
         env.crypto().sha256(&entry_xdr(&env, &keys)).to_bytes()
     }
 
-    /// Records a traced proposal. Fails when a key has no receipt, and never overwrites.
-    pub fn anchor(env: Env, author: Address, proposal: BytesN<32>, keys: Vec<Bytes>, receipts: Vec<BytesN<32>>) -> Result<BytesN<32>, Error> {
+    /// The id `anchor` would store these keys and receipts under. Read-only.
+    pub fn id_of(env: Env, keys: Vec<Bytes>, receipts: Vec<BytesN<32>>) -> BytesN<32> {
+        record_id(&env, &entry_xdr(&env, &keys), &receipts)
+    }
+
+    /// Commits to a traced proposal and returns its id. Fails when a key has no receipt,
+    /// and never overwrites.
+    pub fn anchor(env: Env, author: Address, keys: Vec<Bytes>, receipts: Vec<BytesN<32>>) -> Result<BytesN<32>, Error> {
         author.require_auth();
         if keys.is_empty() {
             return Err(Error::NoKeys);
@@ -98,20 +117,22 @@ impl IcewritAnchor {
                 }
             }
         }
-        let slot = DataKey::Proposal(proposal.clone());
+        let entry = entry_xdr(&env, &keys);
+        let id = record_id(&env, &entry, &receipts);
+        let slot = DataKey::Record(id.clone());
         if env.storage().persistent().has(&slot) {
             return Err(Error::AlreadyAnchored);
         }
-        let entry_hash = env.crypto().sha256(&entry_xdr(&env, &keys)).to_bytes();
+        let entry_hash = env.crypto().sha256(&entry).to_bytes();
         let record = Record { author, entry_hash: entry_hash.clone(), keys: keys.clone(), receipts, ledger: env.ledger().sequence() };
         env.storage().persistent().set(&slot, &record);
         env.storage().persistent().extend_ttl(&slot, RECORD_TTL_LEDGERS, RECORD_TTL_LEDGERS);
-        Anchored { proposal, entry_hash: entry_hash.clone(), keys: keys.len() }.publish(&env);
-        Ok(entry_hash)
+        Anchored { id: id.clone(), entry_hash, keys: keys.len() }.publish(&env);
+        Ok(id)
     }
 
-    pub fn get(env: Env, proposal: BytesN<32>) -> Option<Record> {
-        env.storage().persistent().get(&DataKey::Proposal(proposal))
+    pub fn get(env: Env, id: BytesN<32>) -> Option<Record> {
+        env.storage().persistent().get(&DataKey::Record(id))
     }
 }
 

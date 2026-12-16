@@ -52,20 +52,32 @@ fn rebuilds_the_entry_of_both_published_freezes() {
 fn anchors_a_traced_proposal_and_reads_it_back() {
     let (env, client, author) = setup();
     let receipts = vec![&env, hash(&env, 1), hash(&env, 2), hash(&env, 3)];
-    let entry = client.anchor(&author, &hash(&env, 9), &keys(&env, &SLP_0006_KEYS), &receipts);
-    assert_eq!(entry.to_array(), unhex::<32>(SLP_0006_ENTRY_SHA256));
-    let record = client.get(&hash(&env, 9)).unwrap();
+    let id = client.anchor(&author, &keys(&env, &SLP_0006_KEYS), &receipts);
+    assert_eq!(id, client.id_of(&keys(&env, &SLP_0006_KEYS), &receipts));
+    let record = client.get(&id).unwrap();
     assert_eq!(record.author, author);
+    assert_eq!(record.entry_hash.to_array(), unhex::<32>(SLP_0006_ENTRY_SHA256));
     assert_eq!(record.keys.len(), 3);
     assert_eq!(record.receipts, receipts);
     assert_eq!(client.get(&hash(&env, 8)), None);
 }
 
 #[test]
+fn the_id_commits_to_every_receipt_and_every_key() {
+    let (env, client, _) = setup();
+    let receipts = vec![&env, hash(&env, 1), hash(&env, 2), hash(&env, 3)];
+    let id = client.id_of(&keys(&env, &SLP_0006_KEYS), &receipts);
+    let edited = vec![&env, hash(&env, 1), hash(&env, 2), hash(&env, 4)];
+    assert_ne!(id, client.id_of(&keys(&env, &SLP_0006_KEYS), &edited));
+    let reordered = keys(&env, &[SLP_0006_KEYS[1], SLP_0006_KEYS[0], SLP_0006_KEYS[2]]);
+    assert_ne!(id, client.id_of(&reordered, &receipts));
+}
+
+#[test]
 fn rejects_a_key_without_a_trace() {
     let (env, client, author) = setup();
     let two_receipts = vec![&env, hash(&env, 1), hash(&env, 2)];
-    let result = client.try_anchor(&author, &hash(&env, 9), &keys(&env, &SLP_0006_KEYS), &two_receipts);
+    let result = client.try_anchor(&author, &keys(&env, &SLP_0006_KEYS), &two_receipts);
     assert_eq!(result, Err(Ok(Error::KeyWithoutTrace)));
 }
 
@@ -73,18 +85,18 @@ fn rejects_a_key_without_a_trace() {
 fn never_overwrites_an_anchored_proposal() {
     let (env, client, author) = setup();
     let receipts = vec![&env, hash(&env, 1)];
-    client.anchor(&author, &hash(&env, 9), &keys(&env, &SLP_0008_KEYS), &receipts);
-    let again = client.try_anchor(&author, &hash(&env, 9), &keys(&env, &SLP_0008_KEYS), &receipts);
+    client.anchor(&author, &keys(&env, &SLP_0008_KEYS), &receipts);
+    let again = client.try_anchor(&author, &keys(&env, &SLP_0008_KEYS), &receipts);
     assert_eq!(again, Err(Ok(Error::AlreadyAnchored)));
 }
 
 #[test]
 fn rejects_empty_and_duplicated_key_lists() {
     let (env, client, author) = setup();
-    assert_eq!(client.try_anchor(&author, &hash(&env, 9), &vec![&env], &vec![&env]), Err(Ok(Error::NoKeys)));
+    assert_eq!(client.try_anchor(&author, &vec![&env], &vec![&env]), Err(Ok(Error::NoKeys)));
     let twice = keys(&env, &[SLP_0008_KEYS[0], SLP_0008_KEYS[0]]);
     let receipts = vec![&env, hash(&env, 1), hash(&env, 2)];
-    assert_eq!(client.try_anchor(&author, &hash(&env, 9), &twice, &receipts), Err(Ok(Error::DuplicateKey)));
+    assert_eq!(client.try_anchor(&author, &twice, &receipts), Err(Ok(Error::DuplicateKey)));
 }
 
 #[test]
@@ -94,5 +106,5 @@ fn needs_the_author_signature() {
     let id = env.register(IcewritAnchor, ());
     let client = IcewritAnchorClient::new(&env, &id);
     let author = Address::generate(&env);
-    client.anchor(&author, &hash(&env, 9), &keys(&env, &SLP_0008_KEYS), &vec![&env, hash(&env, 1)]);
+    client.anchor(&author, &keys(&env, &SLP_0008_KEYS), &vec![&env, hash(&env, 1)]);
 }

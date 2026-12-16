@@ -2,8 +2,9 @@
  * Follows stolen value hop by hop.
  *
  * Rule ("stolen first"): when a traced address sends an asset, the traced part of what it
- * holds leaves before its own money. It is the conservative reading for a freeze, and it is
- * deterministic, so two people replaying the same ledger data reach the same receipts.
+ * holds leaves before its own money. It is the strict reading (value stays traced for as long
+ * as it can), and it is deterministic, so two people replaying the same ledger data reach
+ * the same receipts.
  */
 import { fromStroops, minStroops, toStroops } from "./amount.ts";
 import type { Ledger, TxInfo } from "./ledger.ts";

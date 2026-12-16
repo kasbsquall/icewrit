@@ -68,7 +68,7 @@ function roleOf(proposal: Proposal, account: TracedAccount): NodeRole {
   if (proposal.freeze.includes(account.address)) return "frozen";
   // An account that kept nothing has nothing to notify or review: it only forwarded value.
   if (formatHoldings(account.held).length === 0) return "passed";
-  const byClass: Record<ScopeClass, NodeRole> = { attacker: "passed", review: "review", infrastructure: "notify" };
+  const byClass: Record<ScopeClass, NodeRole> = { candidate: "passed", review: "review", infrastructure: "notify" };
   return byClass[account.scope.class];
 }
 

@@ -14,9 +14,9 @@ function holdsTracedValue(account: TracedAccount, params: TraceParams): boolean 
   return meetsThreshold(held, toStroops(params.minNative), toStroops(params.minOther));
 }
 
-/** Only accounts that still hold traced value are listed; only attacker accounts can be frozen. */
+/** Only accounts that still hold traced value are listed; only candidates (new accounts funded with traced value) can be proposed. */
 export function partition(accounts: TracedAccount[], params: TraceParams): Buckets {
   const holders = accounts.filter((account) => holdsTracedValue(account, params));
   const ofClass = (scope: TracedAccount["scope"]["class"]) => holders.filter((account) => account.scope.class === scope).map((account) => account.address);
-  return { freeze: ofClass("attacker"), notify: ofClass("infrastructure"), review: ofClass("review") };
+  return { freeze: ofClass("candidate"), notify: ofClass("infrastructure"), review: ofClass("review") };
 }

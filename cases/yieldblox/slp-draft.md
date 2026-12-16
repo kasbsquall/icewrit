@@ -73,6 +73,15 @@ Accounts that predate the theft, for human review:
 
 - `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (first active 108 days before the theft): 395,045 XLM traced.
 
+## Reviewer inputs
+
+The key list follows from these choices. Change any of them and trace again to see what moves:
+
+- Theft transactions: 3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657
+- Trace end: 2026-02-23T00:00:00Z
+- Followed: 50000 XLM or more (5000 units of another asset), up to 3 hops
+- Directory labels relied on (stellar.expert, off chain): YieldBlox Attacker, Binance Deposits, ChangeNow, StellarBroker Router
+
 ## Verification
 
 Every key above carries a trace receipt. Reviewers can re-derive all of them from public ledger data before voting:
@@ -80,3 +89,7 @@ Every key above carries a trace receipt. Reviewers can re-derive all of them fro
 ```
 icewrit verify proposal.json --snapshot <dir> --online
 ```
+
+## Sign-off
+
+Icewrit prepares this draft; it does not attribute accounts to a person. Confirmed in scope by: (name and organisation of the reviewer)

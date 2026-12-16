@@ -44,6 +44,15 @@ Transactions:
 
 Traced value reached the addresses below. They are not proposed for freezing.
 
+## Reviewer inputs
+
+The key list follows from these choices. Change any of them and trace again to see what moves:
+
+- Theft transactions: c1d6d3c0e327613a6c777d440f5e9670e60a362efe672ec7f81fafc01d67c810, 869b6976c19eb51e41d266aa4b5945ad1a63719c8a4dc70e19e41181be898238, 61199164ab3e7349661b13828d9c32b965e07c2594c7bba614616850817da178, a014b0f049e3895976090a4822499732af5ed053671369c981e23b3aa239fc17, 093699350051a5291bebcbbc2da01c9bfb1320384786d6ed157db2eed0e69c01
+- Trace end: 2026-11-02T21:41:38Z
+- Followed: 50000 XLM or more (5000 units of another asset), up to 3 hops
+- Directory labels relied on (stellar.expert, off chain): none
+
 ## Verification
 
 Every key above carries a trace receipt. Reviewers can re-derive all of them from public ledger data before voting:
@@ -51,3 +60,7 @@ Every key above carries a trace receipt. Reviewers can re-derive all of them fro
 ```
 icewrit verify proposal.json --snapshot <dir> --online
 ```
+
+## Sign-off
+
+Icewrit prepares this draft; it does not attribute accounts to a person. Confirmed in scope by: (name and organisation of the reviewer)

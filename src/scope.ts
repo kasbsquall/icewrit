@@ -27,5 +27,5 @@ export function classify(address: string, facts: AccountFacts, incidentStart: st
       return { class: "review", reason: `first active ${Math.floor(ageDays)} days before the theft`, label: facts.directory?.name };
     }
   }
-  return { class: "attacker", reason: "new account funded with traced value", label: facts.directory?.name };
+  return { class: "candidate", reason: "new account funded with traced value", label: facts.directory?.name };
 }

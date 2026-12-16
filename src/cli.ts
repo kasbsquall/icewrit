@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { anchorDigest, compareAnchor, readAnchor } from "./anchor.ts";
+import { diffProposals } from "./diff.ts";
 import { Ledger } from "./ledger.ts";
 import { buildProposal, verifyProposal } from "./proposal.ts";
 import { renderSlpDraft } from "./slp.ts";
@@ -12,7 +13,8 @@ const USAGE = `icewrit trace  --tx <hash> [--tx <hash>...] --until <ISO time> --
                [--min-native 50000] [--min-other 5000] [--max-depth 3]
 icewrit verify <proposal.json> --snapshot <dir> [--online]
 icewrit slp    <proposal.json> --title <text> [--out <file>]
-icewrit anchor <proposal.json> [--deployment anchor/deployment.json]`;
+icewrit anchor <proposal.json> [--deployment anchor/deployment.json]
+icewrit diff   <earlier.json> <later.json>`;
 
 function short(address: string): string {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -61,6 +63,8 @@ async function runVerify(args: string[]): Promise<void> {
   const file = positionals[0];
   if (!file || !values.snapshot) throw new Error(USAGE);
   const claimed = JSON.parse(readFileSync(file, "utf8")) as Proposal;
+  const { params } = claimed;
+  console.log(`inputs: ${params.seedTxs.length} theft transaction(s), trace end ${params.until}, ${params.minNative} XLM or more, ${params.maxDepth} hops`);
   const result = await verifyProposal(new Ledger(new SnapshotSource(values.snapshot, !values.online)), claimed);
   for (const key of result.keys) console.log(`${key.ok ? "ok    " : "REJECT"} ${key.address}  ${key.detail}`);
   for (const address of result.missing) console.log(`note   ${address}  supported by the ledger but absent from the proposal`);
@@ -96,11 +100,11 @@ async function runAnchor(args: string[]): Promise<void> {
   const file = positionals[0];
   if (!file) throw new Error(USAGE);
   const digest = anchorDigest(JSON.parse(readFileSync(file, "utf8")) as Proposal);
-  console.log(`proposal  ${digest.proposal}\nentry     ${digest.entry}`);
+  console.log(`id        ${digest.id}\nentry     ${digest.entry}`);
   digest.keys.forEach((key, index) => console.log(`key ${index + 1}     ${key}\nreceipt ${index + 1} ${digest.receipts[index]}`));
   if (!values.deployment) return;
   const deployment = JSON.parse(readFileSync(values.deployment, "utf8")) as Deployment;
-  const record = await readAnchor(deployment.rpcUrl, deployment.networkPassphrase, deployment.contractId, digest.proposal);
+  const record = await readAnchor(deployment.rpcUrl, deployment.networkPassphrase, deployment.contractId, digest.id);
   if (!record) {
     console.log(`NOT ANCHORED: contract ${deployment.contractId} on ${deployment.network} has no record of this proposal`);
     process.exitCode = 1;
@@ -115,7 +119,23 @@ async function runAnchor(args: string[]): Promise<void> {
   console.log(`ANCHORED: ${deployment.network} contract ${deployment.contractId} holds this proposal (${record.keys.length} keys, ${record.receipts.length} receipts, ledger ${record.ledger}, by ${record.author})`);
 }
 
-const COMMANDS: Record<string, (args: string[]) => Promise<void>> = { trace: runTrace, verify: runVerify, slp: runSlp, anchor: runAnchor };
+/** Compares two traces of one incident: which keys a later trace adds or drops. */
+function runDiff(args: string[]): Promise<void> {
+  const [first, second] = args;
+  if (!first || !second) throw new Error(USAGE);
+  const earlier = JSON.parse(readFileSync(first, "utf8")) as Proposal;
+  const later = JSON.parse(readFileSync(second, "utf8")) as Proposal;
+  const diff = diffProposals(earlier, later);
+  console.log(`trace end ${earlier.params.until} -> ${later.params.until}`);
+  for (const address of diff.added) console.log(`+ freeze  ${address}`);
+  for (const address of diff.dropped) console.log(`- freeze  ${address}  (no longer holds traced value)`);
+  for (const address of diff.notifyAdded) console.log(`+ notify  ${address}`);
+  for (const address of diff.reviewAdded) console.log(`+ review  ${address}`);
+  console.log(`${diff.kept.length} key(s) unchanged, ${diff.added.length} added, ${diff.dropped.length} dropped`);
+  return Promise.resolve();
+}
+
+const COMMANDS: Record<string, (args: string[]) => Promise<void>> = { trace: runTrace, verify: runVerify, slp: runSlp, anchor: runAnchor, diff: runDiff };
 const [command, ...rest] = process.argv.slice(2);
 const run = command ? COMMANDS[command] : undefined;
 if (!run) {

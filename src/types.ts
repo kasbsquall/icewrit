@@ -20,7 +20,8 @@ export interface Transfer {
   destAmount?: Stroops;
 }
 
-export type ScopeClass = "attacker" | "review" | "infrastructure";
+/** "candidate": a new account funded with traced value. A person still signs the proposal. */
+export type ScopeClass = "candidate" | "review" | "infrastructure";
 
 export interface ScopeVerdict {
   class: ScopeClass;

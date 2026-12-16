@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { anchorDigest, compareAnchor, type AnchorRecord } from "../src/anchor.ts";
+import { diffProposals } from "../src/diff.ts";
 import type { Proposal } from "../src/types.ts";
 
 const load = (name: string) => JSON.parse(readFileSync(`cases/${name}/proposal.json`, "utf8")) as Proposal;
@@ -24,10 +25,11 @@ describe("anchor digest", () => {
     }
   });
 
-  test("does not depend on the whitespace of the proposal file", () => {
-    const text = readFileSync("cases/yieldblox/proposal.json", "utf8");
-    const compact = JSON.stringify(JSON.parse(text));
-    expect(anchorDigest(JSON.parse(compact) as Proposal).proposal).toBe(anchorDigest(JSON.parse(text) as Proposal).proposal);
+  test("the id depends on the keys and receipts only, not on the rest of the file", () => {
+    const proposal = load("yieldblox");
+    const relabelled = structuredClone(proposal);
+    relabelled.accounts[0]!.scope.label = "renamed";
+    expect(anchorDigest(relabelled).id).toBe(anchorDigest(proposal).id);
   });
 
   test("a record matches its own proposal", () => {
@@ -43,7 +45,7 @@ describe("anchor digest", () => {
     const problems = compareAnchor(anchorDigest(edited), record);
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain("receipt");
-    expect(anchorDigest(edited).proposal).not.toBe(anchorDigest(proposal).proposal);
+    expect(anchorDigest(edited).id).not.toBe(anchorDigest(proposal).id);
   });
 
   test("a swapped key no longer matches the anchored record", () => {
@@ -52,5 +54,18 @@ describe("anchor digest", () => {
     const swapped = structuredClone(proposal);
     swapped.upgrade.keysToFreezeHex[0] = other.upgrade.keysToFreezeHex[0]!;
     expect(compareAnchor(anchorDigest(swapped), recordOf(proposal))).toContain("the anchored ledger keys differ from the proposal");
+  });
+});
+
+describe("diff between two traces", () => {
+  test("reports the key a later trace adds and the one it drops", () => {
+    const later = load("yieldblox");
+    const earlier = structuredClone(later);
+    const moved = earlier.freeze.pop()!;
+    earlier.freeze.unshift("GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF");
+    const diff = diffProposals(earlier, later);
+    expect(diff.added).toEqual([moved]);
+    expect(diff.dropped).toEqual(["GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"]);
+    expect(diff.kept).toHaveLength(2);
   });
 });
