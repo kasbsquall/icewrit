@@ -12,6 +12,8 @@ export interface IncidentCase {
   /** The limits proposal validators voted, and the ConfigSettingEntry it publishes. */
   slp: { name: string; url: string; entryBase64: string };
   verifyCommand: string;
+  /** Transaction that anchored this proposal in the testnet contract (anchor/deployment.json). */
+  anchorTx?: string;
 }
 
 const SLP_BASE = "https://github.com/stellar/stellar-protocol/blob/master/limits";
@@ -30,6 +32,7 @@ export const CASES: IncidentCase[] = [
         "AAAAEgAAAAMAAAAoAAAAAAAAAABd+tF6m5T7FBZQJot9W4YB+0PbqPHRAJ4BaUv4J8hcLQAAACgAAAAAAAAAACY4L/7+WaTCYSG4GHbKdBpgGtkdG8NieqIa8lNxnqgGAAAAKAAAAAAAAAAAkufKDUjphlqp3T68WsdnG/a+zS7jNxw/88HvtP4a7OEAAAAA",
     },
     verifyCommand: "npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot cases/yieldblox/snapshot",
+    anchorTx: "042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb",
   },
   {
     id: "mercado-bitcoin",
@@ -43,5 +46,6 @@ export const CASES: IncidentCase[] = [
       entryBase64: "AAAAEgAAAAEAAAAoAAAAAAAAAADviKPIc2AO4maK4edspk6Da70znB9LlfIl5RUHKyqZmQAAAAA=",
     },
     verifyCommand: "npm run icewrit -- verify cases/mercado-bitcoin/proposal.json --snapshot cases/mercado-bitcoin/snapshot",
+    anchorTx: "380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5",
   },
 ];

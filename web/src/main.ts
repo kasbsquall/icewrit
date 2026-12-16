@@ -12,6 +12,7 @@ import { DEFAULT_WINDOW_HOURS, MemorySource, parseHashes, proposalFromTrace, res
 import { assetCode, buildDesk, formatHoldings, formatUnits, shortAddress, toStroops, type Desk, type DeskNode, type NodeRole } from "./model.ts";
 
 const EXPLORER = "https://stellar.expert/explorer/public";
+const TESTNET_EXPLORER = "https://stellar.expert/explorer/testnet";
 const MUTE_KEY = "icewrit.muted";
 const TOAST_MS = 4200;
 const SOUND_VOLUME = 0.28;
@@ -331,6 +332,7 @@ function render(): void {
       <div><dt>Theft time</dt><dd class="mono">${utcDate(proposal.incidentStart)}, ${utcTime(proposal.incidentStart)}</dd></div>
       <div><dt>Last traced transfer</dt><dd class="mono">${utcDate(desk.lastMovement)}, ${desk.lastMovement.slice(11, 16)} UTC</dd></div>
       <div><dt>Trace reach</dt><dd class="mono">${reach}</dd></div>
+      ${incident.anchorTx ? `<div><dt>Anchored on testnet</dt><dd><a class="mono" href="${TESTNET_EXPLORER}/tx/${incident.anchorTx}" target="_blank" rel="noreferrer">${incident.anchorTx.slice(0, 8)}…${incident.anchorTx.slice(-4)}${icon("arrowSquareOut")}${NEW_TAB}</a></dd></div>` : ""}
     </dl>
   </section>
   <main class="desk">

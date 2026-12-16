@@ -30,6 +30,18 @@ async function run(id: string, params: TraceParams): Promise<Proposal> {
   return (await buildProposal(ledger, params)).proposal;
 }
 
+/** Every key a variant proposes that validators did not vote, with what the trace knows about it. */
+const extras = new Map<string, string>();
+
+function noteExtras(variant: string, voted: string[], proposal: Proposal): void {
+  for (const account of proposal.accounts) {
+    if (!proposal.freeze.includes(account.address) || voted.includes(account.address)) continue;
+    const held = Math.floor(Number(account.held.native ?? "0")).toLocaleString("en-US");
+    const line = `| \`${account.address}\` | ${variant} | hop ${account.depth} | ${held} XLM | ${account.receipt.length} | ${account.scope.reason} |`;
+    if (!extras.has(account.address)) extras.set(account.address, line);
+  }
+}
+
 function verdict(voted: string[], got: string[]): string {
   if (voted.join() === got.join()) return "identical";
   const missing = voted.filter((key) => !got.includes(key)).length;
@@ -49,6 +61,7 @@ for (const { id, slp } of CASES) {
     for (const minNative of THRESHOLDS) {
       const proposal = await run(id, { ...stored.params, maxDepth, minNative });
       const result = verdict(voted, proposal.freeze);
+      if (maxDepth >= 3) noteExtras(`depth ${maxDepth}, ${Number(minNative).toLocaleString("en-US")} XLM`, voted, proposal);
       if (result === "identical") same += 1;
       cells.push(result);
       console.log(id, maxDepth, minNative, result);
@@ -61,9 +74,14 @@ for (const { id, slp } of CASES) {
     const until = new Date(start + hours * HOUR_MS).toISOString().replace(".000Z", "Z");
     const proposal = await run(id, { ...stored.params, until });
     const votedHere = proposal.freeze.filter((key) => voted.includes(key)).length;
+    noteExtras(`trace end theft + ${hours} h`, voted, proposal);
     lines.push(`| theft + ${hours} h | ${proposal.freeze.length} | ${votedHere} of ${voted.length} | ${heldNative(proposal).toLocaleString("en-US")} |`);
     console.log(id, "hours", hours, proposal.freeze.length, votedHere);
   }
   lines.push("");
+  if (extras.size > 0) {
+    lines.push("### Accounts proposed by a variant and not voted (3 hops or more)", "", "| Account | First variant that proposes it | Hop | Traced XLM held | Receipt links | Why the scope rule lets it through |", "|---|---|---|---|---|---|", ...extras.values(), "", "These are accounts funded with traced value that validators did not freeze. Each has a receipt, so a reviewer can read why it is there; whether it belongs to the attacker is the reviewer's call, which is what the sign-off line of the SLP draft is for.", "");
+    extras.clear();
+  }
 }
 writeFileSync("experiments/sensitivity.md", `${lines.join("\n")}\n`);

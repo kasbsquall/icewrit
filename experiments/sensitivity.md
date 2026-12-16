@@ -27,6 +27,15 @@ Stored parameters: 50000 XLM, depth 3, trace end 2026-02-23T00:00:00Z.
 | theft + 24 h | 3 | 3 of 3 | 48,069,055 |
 | theft + 48 h | 4 | 3 of 3 | 48,195,245 |
 
+### Accounts proposed by a variant and not voted (3 hops or more)
+
+| Account | First variant that proposes it | Hop | Traced XLM held | Receipt links | Why the scope rule lets it through |
+|---|---|---|---|---|---|
+| `GBFEBEOVD32EH4MNSD2KZCA7ADWFSYZA7PEQJVP7RYEB47N2MFEFCZRZ` | depth 3, 10,000 XLM | hop 2 | 15,385 XLM | 1 | new account funded with traced value |
+| `GBVKF2QQQBTG7BKO4RCLLJOITJWVFZULH7NFGV7FMXHBVY5TAML25S6O` | trace end theft + 48 h | hop 2 | 126,190 XLM | 1 | new account funded with traced value |
+
+These are accounts funded with traced value that validators did not freeze. Each has a receipt, so a reviewer can read why it is there; whether it belongs to the attacker is the reviewer's call, which is what the sign-off line of the SLP draft is for.
+
 ## mercado-bitcoin (SLP-0008, 1 key(s) voted)
 
 Stored parameters: 50000 XLM, depth 3, trace end 2026-11-02T21:41:38Z.

@@ -72,7 +72,7 @@ It starts `stellar/quickstart` (stellar-core 30), sends the stored YieldBlox `Co
 DRILL PASSED: frozen account blocked, everyone else unaffected.
 ```
 
-The transcript of the last run is in `drill/last-run.txt`.
+The transcript of our last run (16 Dec 2026) is in `drill/last-run.txt`.
 
 ## On chain
 
@@ -125,6 +125,8 @@ For Mercado Bitcoin, the proposal is derived in about one second. On mainnet, th
 | Combinations that give the voted list | 12 of 25: every one with 3 or more hops and a threshold of 25,000 XLM or more | 25 of 25 |
 | Earliest trace end that already gives every voted key | theft + 3 hours (3 of 3 keys) | theft + 1 hour (1 of 1) |
 | What the misses look like | 1 hop: one voted key not reached. 2 hops: 4 to 7 extra accounts that had only forwarded the funds | none |
+
+With 3 hops or more, two variants propose an account validators did not vote: one holding 15,385 XLM when the threshold drops to 10,000, and one that received 126,190 XLM between 24 and 48 hours after the theft. Both are named in the file with their receipts; whether they belong in a freeze is a reviewer decision.
 
 The defaults (3 hops, 50,000 XLM) sit inside the stable region. Two hops is too shallow: the trace stops at accounts that passed the money on, which is why the default is three.
 
