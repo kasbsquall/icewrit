@@ -1,19 +1,13 @@
 /** Builds the vote-ready artefact from a trace, and re-derives it for verification. */
-import { toStroops } from "./amount.ts";
+import { partition } from "./assemble.ts";
 import type { Ledger } from "./ledger.ts";
-import { meetsThreshold, trace } from "./trace.ts";
-import type { Proposal, TracedAccount, TraceParams } from "./types.ts";
+import { trace } from "./trace.ts";
+import type { Proposal, TraceParams } from "./types.ts";
 import { accountLedgerKey, frozenKeysDeltaEntry } from "./xdr.ts";
-
-function holdsTracedValue(account: TracedAccount, params: TraceParams): boolean {
-  const held = new Map(Object.entries(account.held).map(([asset, value]) => [asset, toStroops(value)]));
-  return meetsThreshold(held, toStroops(params.minNative), toStroops(params.minOther));
-}
 
 export async function buildProposal(ledger: Ledger, params: TraceParams): Promise<{ proposal: Proposal; balances: Record<string, Record<string, string>> }> {
   const result = await trace(ledger, params);
-  const holders = result.accounts.filter((account) => holdsTracedValue(account, params));
-  const freeze = holders.filter((account) => account.scope.class === "attacker").map((account) => account.address);
+  const { freeze, notify, review } = partition(result.accounts, params);
   const keys = freeze.map(accountLedgerKey);
   const proposal: Proposal = {
     format: "icewrit/1",
@@ -22,8 +16,8 @@ export async function buildProposal(ledger: Ledger, params: TraceParams): Promis
     stolen: result.stolen,
     accounts: result.accounts,
     freeze,
-    notify: holders.filter((account) => account.scope.class === "infrastructure").map((account) => account.address),
-    review: holders.filter((account) => account.scope.class === "review").map((account) => account.address),
+    notify,
+    review,
     upgrade: {
       keysToFreezeHex: keys.map((key) => key.toString("hex")),
       configSettingEntryBase64: frozenKeysDeltaEntry(keys).toString("base64"),

@@ -3,18 +3,18 @@ import { iconAt, type IconName } from "./icons.ts";
 import { assetCode, formatHoldings, formatUnits, shortAddress, toStroops, type Desk, type DeskNode, type NodeRole } from "./model.ts";
 
 const LANE_LEFT = 30;
-const LANE_GAP = 178;
+const LANE_GAP = 192;
 const LABEL_WIDTH = 164;
-const NAME_MAX = 18;
+const NAME_MAX = 17;
 const MIN_WIDTH = 640;
-const ROW_HEIGHT = 94;
+const ROW_HEIGHT = 86;
 const LINE_HEIGHT = 16;
 const TOP = 68;
 const MIN_EDGE = 1.75;
 const MAX_EDGE = 15;
 const MAX_OTHER_EDGE = 5;
 /** Edges run level with their source and only turn inside this channel, left of the target lane. */
-const TURN_START = 46;
+const TURN_START = 36;
 const INFLOW_ROW = 30;
 
 interface Point {
@@ -126,7 +126,7 @@ export function renderGraph(desk: Desk, selected: string): string {
       const ceiling = edge.asset === "native" ? MAX_EDGE : MAX_OTHER_EDGE;
       const width = MIN_EDGE + (ceiling - MIN_EDGE) * Math.sqrt(share);
       const turn = Math.max(to.x - TURN_START, from.x);
-      const d = `M${from.x} ${from.y} H${turn} C${to.x - 14} ${from.y} ${to.x - 32} ${to.y} ${to.x} ${to.y}`;
+      const d = `M${from.x} ${from.y} H${turn} C${to.x - 10} ${from.y} ${to.x - 26} ${to.y} ${to.x} ${to.y}`;
       const classes = ["edge", edge.frozenPath ? "edge--frozen" : "", edge.asset === "native" ? "" : "edge--other"].join(" ");
       const title = `${formatUnits(edge.traced)} ${assetCode(edge.asset)} traced, ${shortAddress(edge.from)} to ${shortAddress(edge.to)}`;
       const flow = edge.frozenPath ? `<path class="edge-flow" d="${d}" stroke-width="${Math.max(width * 0.35, 1)}"/>` : "";

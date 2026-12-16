@@ -1,6 +1,6 @@
 /** Turns Horizon records into normalised transfers. */
 import { toStroops } from "./amount.ts";
-import { DIRECTORY, HORIZON, type JsonSource } from "./source.ts";
+import { DIRECTORY, HORIZON, type JsonSource } from "./net.ts";
 import type { AssetId, Transfer } from "./types.ts";
 
 type Row = Record<string, any>;

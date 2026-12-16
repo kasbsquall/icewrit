@@ -84,10 +84,11 @@ export interface EntryCheck {
   matchesPublished: boolean;
 }
 
-export function checkEntry(addresses: string[], storedHex: string[], storedEntry: string, publishedEntry: string): EntryCheck {
+/** `publishedEntry` is null when no SLP exists for the proposal (a live trace). */
+export function checkEntry(addresses: string[], storedHex: string[], storedEntry: string, publishedEntry: string | null): EntryCheck {
   const keys = addresses.map(accountKey);
   const entry = freezeEntryBase64(keys);
-  const published = publishedKeys(publishedEntry);
+  const published = publishedEntry === null ? new Set<string>() : publishedKeys(publishedEntry);
   return {
     keyMatches: new Map(addresses.map((address, index) => [address, toHex(keys[index]!) === storedHex[index]])),
     inPublished: new Map(addresses.map((address, index) => [address, published.has(toHex(keys[index]!))])),

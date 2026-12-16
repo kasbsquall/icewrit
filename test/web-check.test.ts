@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { Ledger } from "../src/ledger.ts";
+import { SnapshotSource } from "../src/source.ts";
 import { accountLedgerKey } from "../src/xdr.ts";
 import type { Proposal } from "../src/types.ts";
 import { CASES } from "../web/src/cases.ts";
 import { accountKey, checkEntry, toHex } from "../web/src/check.ts";
+import { parseHashes, proposalFromTrace, resolveUntil, TraceInputError } from "../web/src/live.ts";
 import { buildDesk } from "../web/src/model.ts";
 
 const load = (name: string) => JSON.parse(readFileSync(`cases/${name}/proposal.json`, "utf8")) as Proposal;
@@ -55,5 +58,28 @@ describe("desk view model", () => {
     const infrastructure = desk.nodes.filter((node) => node.account.scope.class === "infrastructure");
     expect(infrastructure.length).toBeGreaterThan(0);
     expect(infrastructure.every((node) => node.role === "notify")).toBe(true);
+  });
+});
+
+describe("live trace of the freeze desk", () => {
+  test("builds the stored proposal from the packaged ledger data, without the Node encoder", async () => {
+    for (const name of ["yieldblox", "mercado-bitcoin"]) {
+      const stored = load(name);
+      const ledger = new Ledger(new SnapshotSource(`cases/${name}/snapshot`, true));
+      expect(await proposalFromTrace(ledger, stored.params)).toEqual(stored);
+    }
+  });
+
+  test("defaults the trace end to 24 hours after the first theft transaction", async () => {
+    const stored = load("yieldblox");
+    const ledger = new Ledger(new SnapshotSource("cases/yieldblox/snapshot", true));
+    expect(await resolveUntil(ledger, stored.params.seedTxs, "")).toBe("2026-02-23T00:24:27Z");
+    expect(await resolveUntil(ledger, stored.params.seedTxs, "2026-02-23T00:00:00")).toBe("2026-02-23T00:00:00Z");
+  });
+
+  test("rejects input that is not a list of transaction hashes", () => {
+    expect(() => parseHashes("")).toThrow(TraceInputError);
+    expect(() => parseHashes("GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC")).toThrow(TraceInputError);
+    expect(parseHashes(` ${"AB".repeat(32)}\n${"ab".repeat(32)} `)).toEqual(["ab".repeat(32)]);
   });
 });
