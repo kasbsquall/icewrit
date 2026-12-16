@@ -5,10 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Icewrit freeze desk: from the transaction of a theft on Stellar to a vote-ready CAP-77 freeze proposal, with a trace receipt for every ledger key." />
     <meta name="color-scheme" content="dark" />
-    <title>Icewrit · Freeze desk</title>
+    <title>Icewrit freeze desk</title>
   </head>
   <body>
     <div id="app"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
+    <dialog id="manual-copy" class="manual" aria-labelledby="manual-title">
+      <h2 id="manual-title">Clipboard blocked by the browser</h2>
+      <p>Select the text and copy it by hand.</p>
+      <textarea readonly rows="10" spellcheck="false"></textarea>
+      <form method="dialog"><button class="ghost">Close</button></form>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

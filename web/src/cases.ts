@@ -4,6 +4,8 @@ import mercadoBitcoin from "../../cases/mercado-bitcoin/proposal.json" with { ty
 
 export interface IncidentCase {
   id: string;
+  /** Short name for the incident switcher. */
+  name: string;
   title: string;
   date: string;
   proposal: Proposal;
@@ -17,6 +19,7 @@ const SLP_BASE = "https://github.com/stellar/stellar-protocol/blob/master/limits
 export const CASES: IncidentCase[] = [
   {
     id: "yieldblox",
+    name: "YieldBlox",
     title: "YieldBlox exploit",
     date: "22 Feb 2026",
     proposal: yieldblox as unknown as Proposal,
@@ -30,6 +33,7 @@ export const CASES: IncidentCase[] = [
   },
   {
     id: "mercado-bitcoin",
+    name: "Mercado Bitcoin",
     title: "Mercado Bitcoin hot wallet",
     date: "2 Nov 2026",
     proposal: mercadoBitcoin as unknown as Proposal,

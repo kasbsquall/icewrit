@@ -61,9 +61,25 @@ export function freezeEntryBase64(keys: Uint8Array[]): string {
   return btoa(String.fromCharCode(...bytes));
 }
 
+/** Hex ledger keys listed in keys_to_freeze of a published ConfigSettingEntry. */
+export function publishedKeys(entryBase64: string): Set<string> {
+  const bytes = Uint8Array.from(atob(entryBase64), (char) => char.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
+  const keys = new Set<string>();
+  let offset = 8;
+  for (let index = 0; index < view.getUint32(4); index += 1) {
+    const length = view.getUint32(offset);
+    keys.add(toHex(bytes.subarray(offset + 4, offset + 4 + length)));
+    offset += 4 + length + ((4 - (length % 4)) % 4);
+  }
+  return keys;
+}
+
 export interface EntryCheck {
   /** Per address: the key re-encoded here equals the hex in the proposal. */
   keyMatches: Map<string, boolean>;
+  /** Per address: the key re-encoded here is listed in the published entry. */
+  inPublished: Map<string, boolean>;
   matchesStored: boolean;
   matchesPublished: boolean;
 }
@@ -71,8 +87,10 @@ export interface EntryCheck {
 export function checkEntry(addresses: string[], storedHex: string[], storedEntry: string, publishedEntry: string): EntryCheck {
   const keys = addresses.map(accountKey);
   const entry = freezeEntryBase64(keys);
+  const published = publishedKeys(publishedEntry);
   return {
     keyMatches: new Map(addresses.map((address, index) => [address, toHex(keys[index]!) === storedHex[index]])),
+    inPublished: new Map(addresses.map((address, index) => [address, published.has(toHex(keys[index]!))])),
     matchesStored: entry === storedEntry,
     matchesPublished: entry === publishedEntry,
   };

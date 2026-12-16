@@ -4,13 +4,16 @@ import checkCircle from "@phosphor-icons/core/assets/light/check-circle-light.sv
 import copy from "@phosphor-icons/core/assets/light/copy-light.svg?raw";
 import cube from "@phosphor-icons/core/assets/light/cube-light.svg?raw";
 import hourglass from "@phosphor-icons/core/assets/light/hourglass-medium-light.svg?raw";
+import receipt from "@phosphor-icons/core/assets/light/receipt-light.svg?raw";
+import warning from "@phosphor-icons/core/assets/light/warning-light.svg?raw";
+import close from "@phosphor-icons/core/assets/light/x-light.svg?raw";
 import path from "@phosphor-icons/core/assets/light/path-light.svg?raw";
 import snowflake from "@phosphor-icons/core/assets/light/snowflake-light.svg?raw";
 import speakerHigh from "@phosphor-icons/core/assets/light/speaker-high-light.svg?raw";
 import speakerSlash from "@phosphor-icons/core/assets/light/speaker-slash-light.svg?raw";
 import terminal from "@phosphor-icons/core/assets/light/terminal-window-light.svg?raw";
 
-const RAW = { arrowSquareOut, buildings, checkCircle, copy, cube, hourglass, path, snowflake, speakerHigh, speakerSlash, terminal };
+const RAW = { arrowSquareOut, buildings, checkCircle, copy, cube, hourglass, path, snowflake, speakerHigh, speakerSlash, terminal, receipt, warning, close };
 
 export type IconName = keyof typeof RAW;
 

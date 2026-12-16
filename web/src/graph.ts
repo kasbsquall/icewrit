@@ -1,17 +1,21 @@
 /** Money-flow graph: one lane per hop, edge width by traced value. */
 import { iconAt, type IconName } from "./icons.ts";
-import { assetCode, formatHoldings, formatUnits, shortAddress, type Desk, type DeskNode, type NodeRole } from "./model.ts";
+import { assetCode, formatHoldings, formatUnits, shortAddress, toStroops, type Desk, type DeskNode, type NodeRole } from "./model.ts";
 
-const LANE_LEFT = 46;
-const LANE_GAP = 188;
+const LANE_LEFT = 30;
+const LANE_GAP = 178;
 const LABEL_WIDTH = 164;
-const NAME_MAX = 16;
-const MIN_WIDTH = 620;
-const ROW_HEIGHT = 92;
-const TOP = 62;
-const MIN_EDGE = 1.2;
+const NAME_MAX = 18;
+const MIN_WIDTH = 640;
+const ROW_HEIGHT = 94;
+const LINE_HEIGHT = 16;
+const TOP = 68;
+const MIN_EDGE = 1.75;
 const MAX_EDGE = 15;
 const MAX_OTHER_EDGE = 5;
+/** Edges run level with their source and only turn inside this channel, left of the target lane. */
+const TURN_START = 46;
+const INFLOW_ROW = 30;
 
 interface Point {
   x: number;
@@ -25,22 +29,23 @@ const ROLE_ICON: Record<NodeRole, IconName | undefined> = {
   passed: undefined,
 };
 
-const ROLE_WORD: Record<NodeRole, string> = {
-  frozen: "freeze",
+export const ROLE_WORD: Record<NodeRole, string> = {
+  frozen: "to freeze",
   notify: "notify operator",
   review: "needs review",
-  passed: "passed value on",
+  passed: "forwarded, holds none",
 };
 
 export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 
-function nodeAmount(node: DeskNode): string {
+/** What the node shows under its name: holdings, or what it forwarded when it kept nothing. */
+export function nodeAmounts(node: DeskNode): string[] {
   const held = formatHoldings(node.account.held);
-  if (node.role !== "passed" && held.length > 0) return held.join(" · ");
+  if (held.length > 0) return held;
   const received = formatHoldings(node.account.received);
-  return received.length > 0 ? `passed ${received.join(" · ")}` : "no traced value held";
+  return received.length > 0 ? received.map((amount) => `sent on ${amount}`) : ["holds no traced value"];
 }
 
 function shape(role: NodeRole, at: Point): string {
@@ -54,11 +59,44 @@ function shape(role: NodeRole, at: Point): string {
   return `<rect class="ring" x="${at.x - 13}" y="${at.y - 13}" width="26" height="26" rx="2"/>${mark}`;
 }
 
-function clip(name: string): string {
-  return name.length > NAME_MAX ? `${name.slice(0, NAME_MAX - 1)}…` : name;
+function clip(name: string, isLastLane: boolean): string {
+  return !isLastLane && name.length > NAME_MAX ? `${name.slice(0, NAME_MAX - 1)}…` : name;
+}
+
+function nodeMarkup(node: DeskNode, at: Point, selected: string, isLastLane: boolean): string {
+  const isSelected = node.account.address === selected;
+  const amounts = nodeAmounts(node);
+  const label = `${node.name}, ${ROLE_WORD[node.role]}, ${amounts.join(", ")}`;
+  const lines = amounts
+    .map((amount, index) => `<tspan x="${at.x - 15}" dy="${index === 0 ? 0 : LINE_HEIGHT}">${escapeHtml(amount)}</tspan>`)
+    .join("");
+  const hitHeight = 66 + amounts.length * LINE_HEIGHT;
+  return `<g class="node node--${node.role}${isSelected ? " is-selected" : ""}" data-select="${node.account.address}" tabindex="0" role="button"${isSelected ? ' aria-current="true"' : ""} aria-label="${escapeHtml(label)}"><rect class="node-hit" x="${at.x - 24}" y="${at.y - 25}" width="${LABEL_WIDTH + 4}" height="${hitHeight}" rx="2"/>${shape(node.role, at)}<text class="node-name" x="${at.x - 15}" y="${at.y + 34}">${escapeHtml(clip(node.name, isLastLane))}</text><text class="node-amount" y="${at.y + 51}">${lines}</text></g>`;
+}
+
+/** A single account that never moved the funds: show each theft transfer arriving. */
+function renderInflow(desk: Desk, selected: string): string {
+  const node = desk.nodes[0]!;
+  const links = node.account.receipt;
+  const height = TOP + Math.max(links.length * INFLOW_ROW, ROW_HEIGHT + nodeAmounts(node).length * LINE_HEIGHT);
+  const at: Point = { x: 430, y: TOP + (links.length * INFLOW_ROW) / 2 - 10 };
+  const largest = links.reduce((max, link) => (toStroops(link.traced) > max ? toStroops(link.traced) : max), 1n);
+  const rows = links
+    .map((link, index) => {
+      const y = TOP + index * INFLOW_ROW;
+      const share = Number((toStroops(link.traced) * 10_000n) / largest) / 10_000;
+      const width = MIN_EDGE + (MAX_EDGE - MIN_EDGE) * Math.sqrt(share) * (link.asset === "native" ? 1 : 0.4);
+      const text = `${link.time.slice(11, 19)}  ${formatUnits(toStroops(link.traced))} ${assetCode(link.asset)}`;
+      const d = `M250 ${y - 4} H${at.x - 120} C${at.x - 60} ${y - 4} ${at.x - 70} ${at.y} ${at.x} ${at.y}`;
+      return `<text class="node-amount" x="${LANE_LEFT - 15}" y="${y}">${escapeHtml(text)}</text><g style="--i:${Math.min(index, 7)}"><path class="edge edge--frozen" d="${d}" stroke-width="${width.toFixed(1)}" pathLength="1"/><path class="edge-flow" d="${d}" stroke-width="1"/></g>`;
+    })
+    .join("");
+  const source = shortAddress(links[0]!.from);
+  return `<svg class="graph" style="max-width:${Math.round(MIN_WIDTH * 1.2)}px" viewBox="0 0 ${MIN_WIDTH} ${height}" role="group" aria-label="Theft transfers arriving at the account"><text class="lane-name" x="${LANE_LEFT - 15}" y="20">Theft transfers, UTC, from ${escapeHtml(source)}</text><text class="lane-name" x="${at.x - 15}" y="20">Funds never moved on</text><g class="edges">${rows}</g>${nodeMarkup(node, at, selected, true)}</svg>`;
 }
 
 export function renderGraph(desk: Desk, selected: string): string {
+  if (desk.nodes.length === 1) return renderInflow(desk, selected);
   const laneCount = desk.laneCount;
   const width = Math.max(LANE_LEFT + (laneCount - 1) * LANE_GAP + LABEL_WIDTH, MIN_WIDTH);
   const rows = Math.max(...Array.from({ length: laneCount }, (_, lane) => desk.nodes.filter((node) => node.lane === lane).length));
@@ -87,8 +125,8 @@ export function renderGraph(desk: Desk, selected: string): string {
       // Other assets are scaled among themselves, so they never outweigh the XLM bands.
       const ceiling = edge.asset === "native" ? MAX_EDGE : MAX_OTHER_EDGE;
       const width = MIN_EDGE + (ceiling - MIN_EDGE) * Math.sqrt(share);
-      const bend = Math.max((to.x - from.x) / 2, 16);
-      const d = `M${from.x} ${from.y} C${from.x + bend} ${from.y} ${to.x - bend} ${to.y} ${to.x} ${to.y}`;
+      const turn = Math.max(to.x - TURN_START, from.x);
+      const d = `M${from.x} ${from.y} H${turn} C${to.x - 14} ${from.y} ${to.x - 32} ${to.y} ${to.x} ${to.y}`;
       const classes = ["edge", edge.frozenPath ? "edge--frozen" : "", edge.asset === "native" ? "" : "edge--other"].join(" ");
       const title = `${formatUnits(edge.traced)} ${assetCode(edge.asset)} traced, ${shortAddress(edge.from)} to ${shortAddress(edge.to)}`;
       const flow = edge.frozenPath ? `<path class="edge-flow" d="${d}" stroke-width="${Math.max(width * 0.35, 1)}"/>` : "";
@@ -102,22 +140,18 @@ export function renderGraph(desk: Desk, selected: string): string {
       const at = positions.get(node.account.address)!;
       const from = [...new Set(node.account.receipt.filter((link) => sources.has(link.from)).map((link) => link.from))];
       const more = from.length > 1 ? ` and ${from.length - 1} more` : "";
-      return `<text class="node-amount" x="${at.x - 15}" y="${at.y - 28}">stolen from ${escapeHtml(shortAddress(from[0]!))}${more}</text>`;
+      return `<text class="node-amount" x="${at.x - 15}" y="${at.y - 34}">stolen from ${escapeHtml(shortAddress(from[0]!))}${more}</text>`;
     })
     .join("");
 
   const nodes = desk.nodes
-    .map((node) => {
-      const at = positions.get(node.account.address)!;
-      const isSelected = node.account.address === selected;
-      const label = `${node.name}, ${ROLE_WORD[node.role]}, ${nodeAmount(node)}`;
-      return `<g class="node node--${node.role}${isSelected ? " is-selected" : ""}" data-select="${node.account.address}" tabindex="0" role="button" aria-pressed="${isSelected}" aria-label="${escapeHtml(label)}"><rect class="node-hit" x="${at.x - 24}" y="${at.y - 25}" width="${LABEL_WIDTH + 10}" height="82" rx="2"/>${shape(node.role, at)}<text class="node-name" x="${at.x - 15}" y="${at.y + 34}">${escapeHtml(clip(node.name))}</text><text class="node-amount" x="${at.x - 15}" y="${at.y + 50}">${escapeHtml(nodeAmount(node))}</text></g>`;
-    })
+    .map((node) => nodeMarkup(node, positions.get(node.account.address)!, selected, node.lane === laneCount - 1))
     .join("");
 
   const lanes = Array.from({ length: laneCount }, (_, lane) => {
-    return `<text class="lane-name" x="${laneX(lane) - 15}" y="20">Hop ${lane}</text><line class="lane-rule" x1="${laneX(lane)}" y1="30" x2="${laneX(lane)}" y2="${height - 6}"/>`;
+    const name = lane === 0 ? "Theft" : `Hop ${lane}`;
+    return `<text class="lane-name" x="${laneX(lane) - 15}" y="20">${name}</text>`;
   }).join("");
 
-  return `<svg class="graph" style="max-width:${Math.round(width * 1.25)}px" viewBox="0 0 ${width} ${height}" role="group" aria-label="Money flow by hop">${lanes}<g class="edges">${edges}</g>${sourceNote}${nodes}</svg>`;
+  return `<svg class="graph" style="max-width:${Math.round(width * 1.2)}px" viewBox="0 0 ${width} ${height}" role="group" aria-label="Transfers by hop, left to right">${lanes}<g class="edges">${edges}</g>${sourceNote}${nodes}</svg>`;
 }

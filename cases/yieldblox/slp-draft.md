@@ -64,14 +64,14 @@ Traced value reached the addresses below. They are not proposed for freezing.
 
 Shared infrastructure, notify the operator:
 
-- `GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6` (Binance Deposits, listed in the public directory as exchange, memo-required): 3,810,000 XLM traced.
-- `GDBIXGZ3EKI3M4DBM65ADLHVNYIOG7JXGOHW5DHUZQAXPORY3QNO2PNY` (ChangeNow, listed in the public directory as exchange, memo-required): 3,920,000 XLM traced.
-- `CAOTMWRKNMV5GWSVOMWCTCM5ZZFEQFUSWNLCZXA2KAXD4YG5A4DIPNFT` (contract address: value held by a contract is shared state): 752,151 USDC traced.
-- `CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ` (StellarBroker Router, contract address: value held by a contract is shared state): 220,069 XLM traced.
+- `GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6` (Binance Deposits, listed as exchange, memo-required in the stellar.expert directory): 3,810,000 XLM traced.
+- `GDBIXGZ3EKI3M4DBM65ADLHVNYIOG7JXGOHW5DHUZQAXPORY3QNO2PNY` (ChangeNow, listed as exchange, memo-required in the stellar.expert directory): 3,920,000 XLM traced.
+- `CAOTMWRKNMV5GWSVOMWCTCM5ZZFEQFUSWNLCZXA2KAXD4YG5A4DIPNFT` (contract: its balance belongs to many users): 752,151 USDC traced.
+- `CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ` (StellarBroker Router, contract: its balance belongs to many users): 220,069 XLM traced.
 
 Accounts that predate the theft, for human review:
 
-- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (active 108 days before the theft): 395,045 XLM traced.
+- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (first active 108 days before the theft): 395,045 XLM traced.
 
 ## Verification
 

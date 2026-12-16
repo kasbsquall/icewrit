@@ -203,7 +203,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "active 43 days before the theft"
+    "reason": "first active 43 days before the theft"
    },
    "received": {
     "native": "3510000.0000000"
@@ -307,7 +307,7 @@
    "depth": 1,
    "scope": {
     "class": "infrastructure",
-    "reason": "listed in the public directory as exchange, memo-required",
+    "reason": "listed as exchange, memo-required in the stellar.expert directory",
     "label": "Binance Deposits"
    },
    "received": {
@@ -444,7 +444,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "active 108 days before the theft"
+    "reason": "first active 108 days before the theft"
    },
    "received": {
     "native": "450000.0000000"
@@ -510,7 +510,7 @@
    "depth": 1,
    "scope": {
     "class": "infrastructure",
-    "reason": "listed in the public directory as exchange, memo-required",
+    "reason": "listed as exchange, memo-required in the stellar.expert directory",
     "label": "ChangeNow"
    },
    "received": {
@@ -697,7 +697,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "active 44 days before the theft"
+    "reason": "first active 44 days before the theft"
    },
    "received": {
     "native": "200000.0000000"
@@ -787,7 +787,7 @@
    "depth": 2,
    "scope": {
     "class": "infrastructure",
-    "reason": "contract address: value held by a contract is shared state"
+    "reason": "contract: its balance belongs to many users"
    },
    "received": {
     "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN": "752151.2759341"
@@ -1167,7 +1167,7 @@
    "depth": 3,
    "scope": {
     "class": "infrastructure",
-    "reason": "contract address: value held by a contract is shared state",
+    "reason": "contract: its balance belongs to many users",
     "label": "StellarBroker Router"
    },
    "received": {

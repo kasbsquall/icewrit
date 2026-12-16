@@ -66,8 +66,8 @@ export function formatHoldings(amounts: Record<string, string>): string[] {
 
 function roleOf(proposal: Proposal, account: TracedAccount): NodeRole {
   if (proposal.freeze.includes(account.address)) return "frozen";
-  if (proposal.notify.includes(account.address)) return "notify";
-  if (proposal.review.includes(account.address)) return "review";
+  // An account that kept nothing has nothing to notify or review: it only forwarded value.
+  if (formatHoldings(account.held).length === 0) return "passed";
   const byClass: Record<ScopeClass, NodeRole> = { attacker: "passed", review: "review", infrastructure: "notify" };
   return byClass[account.scope.class];
 }
