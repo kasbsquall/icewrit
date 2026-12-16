@@ -35,6 +35,8 @@ export interface KeyCheck {
 export interface Verification {
   ok: boolean;
   keys: KeyCheck[];
+  /** Parts of the file outside the frozen keys that differ from what the ledger yields. */
+  mismatches: string[];
   /** Keys the ledger data supports but the proposal omits. */
   missing: string[];
   upgradeMatches: boolean;
@@ -58,5 +60,16 @@ export async function verifyProposal(ledger: Ledger, claimed: Proposal): Promise
   const expectedEntry = frozenKeysDeltaEntry(claimed.freeze.map(accountLedgerKey)).toString("base64");
   const upgradeMatches = expectedEntry === claimed.upgrade.configSettingEntryBase64;
   const missing = derived.freeze.filter((address) => !claimed.freeze.includes(address));
-  return { ok: upgradeMatches && keys.every((key) => key.ok), keys, missing, upgradeMatches };
+  // The SLP draft is rendered from the whole file, so the whole file has to be the derived one.
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const mismatches = [
+    ...(same(claimed.stolen, derived.stolen) ? [] : ["stolen value"]),
+    ...(claimed.incidentStart === derived.incidentStart ? [] : ["incident start"]),
+    ...(same(claimed.notify, derived.notify) ? [] : ["notify list"]),
+    ...(same(claimed.review, derived.review) ? [] : ["review list"]),
+    ...(same(claimed.upgrade.keysToFreezeHex, derived.upgrade.keysToFreezeHex) || missing.length > 0 || keys.some((key) => !key.ok) ? [] : ["ledger key hex"]),
+    ...derived.accounts.filter((account) => !claimed.freeze.includes(account.address) && !same(claimedByAddress.get(account.address), account)).map((account) => `traced account ${account.address}`),
+    ...claimed.accounts.filter((account) => !derivedByAddress.has(account.address)).map((account) => `account ${account.address} is not in the trace`),
+  ];
+  return { ok: upgradeMatches && keys.every((key) => key.ok) && mismatches.length === 0, keys, missing, mismatches, upgradeMatches };
 }

@@ -17,7 +17,6 @@ export interface TxInfo {
 }
 
 export interface AccountFacts {
-  exists: boolean;
   firstActivity: string | null;
   directory: { name: string; tags: string[] } | null;
   balances: Record<AssetId, string>;
@@ -84,7 +83,6 @@ export class Ledger {
     }
     const dir = directory as Row | null;
     return {
-      exists: account !== null,
       firstActivity: records(first)[0]?.created_at ?? null,
       directory: dir?.name ? { name: dir.name, tags: dir.tags ?? [] } : null,
       balances,

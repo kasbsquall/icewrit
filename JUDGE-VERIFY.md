@@ -2,14 +2,14 @@
 
 Everything below runs from a clean clone with Node 22.12 or newer. No wallet, no keys, no environment variables. Steps 1 to 3 need no network.
 
-## 1. Build and test (about 30 seconds)
+## 1. Build and test (about a minute and a half, most of it `npm install`)
 
 ```bash
 npm install
 npm test
 ```
 
-Expected: `Tests  39 passed (39)`. The tests that carry the claims:
+Expected: `Tests  41 passed (41)`. The tests that carry the claims:
 
 | Claim | Test |
 |---|---|
@@ -36,7 +36,7 @@ Compare the `configSettingEntryBase64` of each `proposal.json` with the entry pu
 
 ## 3. Try to cheat it
 
-Open `cases/yieldblox/proposal.json`, change any `traced` amount in a receipt or swap an address in `freeze`, and run the verify command again. It prints `REJECT` for that key and exits with code 1. That is the rule of the project: no key without a trace.
+Open `cases/yieldblox/proposal.json`, change any amount (a receipt, the stolen total, what an exchange received) or swap an address in `freeze`, and run the verify command again. It prints `REJECT` for what was changed, ends with `NOT VERIFIED` and exits with code 1. That is the rule of the project: no key without a trace.
 
 ## 4. Open the freeze desk
 

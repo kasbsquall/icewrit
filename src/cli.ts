@@ -67,6 +67,7 @@ async function runVerify(args: string[]): Promise<void> {
   console.log(`inputs: ${params.seedTxs.length} theft transaction(s), trace end ${params.until}, ${params.minNative} XLM or more, ${params.maxDepth} hops`);
   const result = await verifyProposal(new Ledger(new SnapshotSource(values.snapshot, !values.online)), claimed);
   for (const key of result.keys) console.log(`${key.ok ? "ok    " : "REJECT"} ${key.address}  ${key.detail}`);
+  for (const part of result.mismatches) console.log(`REJECT ${part} differs from what the ledger yields`);
   for (const address of result.missing) console.log(`note   ${address}  supported by the ledger but absent from the proposal`);
   console.log(`upgrade XDR ${result.upgradeMatches ? "matches" : "DOES NOT MATCH"} the listed keys`);
   console.log(result.ok ? `VERIFIED: ${result.keys.length} of ${result.keys.length} keys re-derived` : "NOT VERIFIED");

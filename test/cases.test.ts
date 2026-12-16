@@ -59,6 +59,20 @@ describe("no key without a trace", () => {
     expect(result.keys[1]).toMatchObject({ ok: false, detail: expect.stringMatching(/receipt differs/) });
   });
 
+  test("rejects a file whose totals or exchange receipts were edited, even when the keys are intact", async () => {
+    const { ledger, proposal } = load("yieldblox");
+    const lowered = await verifyProposal(ledger, { ...proposal, stolen: { native: "1.0000000" } });
+    expect(lowered.ok).toBe(false);
+    expect(lowered.mismatches).toEqual(["stolen value"]);
+
+    const exchange = proposal.notify[0]!;
+    const accounts = proposal.accounts.map((account) => (account.address === exchange ? { ...account, held: { native: "1.0000000" } } : account));
+    const edited = await verifyProposal(ledger, { ...proposal, accounts });
+    expect(edited.ok).toBe(false);
+    expect(edited.mismatches).toEqual([`traced account ${exchange}`]);
+    expect(edited.keys.every((key) => key.ok)).toBe(true);
+  });
+
   test("never lists an exchange deposit address as a key to freeze", async () => {
     const { proposal } = load("yieldblox");
     const exchanges = proposal.accounts.filter((account) => account.scope.reason.includes("exchange"));
