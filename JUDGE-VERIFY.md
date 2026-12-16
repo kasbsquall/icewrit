@@ -9,7 +9,7 @@ npm install
 npm test
 ```
 
-Expected: `Tests  41 passed (41)`. The tests that carry the claims:
+Expected: `Tests  43 passed (43)`. The tests that carry the claims:
 
 | Claim | Test |
 |---|---|

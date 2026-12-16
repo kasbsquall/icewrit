@@ -108,7 +108,10 @@ export async function trace(ledger: Ledger, params: TraceParams): Promise<TraceR
       const listed = classify(address, facts, first.time, false);
       const canFollow = listed.class !== "infrastructure" && address.startsWith("G") && tally.depth < params.maxDepth;
       const fetched = canFollow ? await ledger.outflows(address, first.ledger, params.until) : { transfers: [], busy: false };
-      const verdict = fetched.busy ? classify(address, facts, first.time, true) : listed;
+      const isUnfollowed = listed.class === "candidate" && address.startsWith("G") && tally.depth >= params.maxDepth;
+      // At the hop limit the outflows were not read, so "still held" is unknown: a person decides.
+      const atLimit: ScopeVerdict = { class: "review", reason: `at the ${params.maxDepth}-hop limit: its outflows were not followed`, label: listed.label };
+      const verdict = fetched.busy ? classify(address, facts, first.time, true) : isUnfollowed ? atLimit : listed;
       scopes.set(address, verdict);
       outflows.set(address, verdict.class === "infrastructure" ? [] : fetched.transfers);
     }

@@ -8,8 +8,8 @@ Stored parameters: 50000 XLM, depth 3, trace end 2026-02-23T00:00:00Z.
 
 | Depth | 10,000 XLM | 25,000 XLM | 50,000 XLM | 100,000 XLM | 250,000 XLM |
 |---|---|---|---|---|---|
-| 1 | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra |
-| 2 | 0 voted key(s) missing, 7 extra | 0 voted key(s) missing, 5 extra | 0 voted key(s) missing, 4 extra | 0 voted key(s) missing, 4 extra | 0 voted key(s) missing, 4 extra |
+| 1 | 2 voted key(s) missing, 0 extra | 2 voted key(s) missing, 0 extra | 2 voted key(s) missing, 0 extra | 2 voted key(s) missing, 0 extra | 2 voted key(s) missing, 0 extra |
+| 2 | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra | 1 voted key(s) missing, 0 extra |
 | 3 | 0 voted key(s) missing, 1 extra | identical | identical | identical | identical |
 | 4 | 0 voted key(s) missing, 1 extra | identical | identical | identical | identical |
 | 5 | 0 voted key(s) missing, 1 extra | identical | identical | identical | identical |

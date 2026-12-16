@@ -73,6 +73,24 @@ describe("no key without a trace", () => {
     expect(edited.keys.every((key) => key.ok)).toBe(true);
   });
 
+  test("rejects a file whose reason for freezing a key was reworded", async () => {
+    const { ledger, proposal } = load("yieldblox");
+    const key = proposal.freeze[0]!;
+    const accounts = proposal.accounts.map((account) => (account.address === key ? { ...account, scope: { ...account.scope, reason: "edited" } } : account));
+    const edited = await verifyProposal(ledger, { ...proposal, accounts });
+    expect(edited.ok).toBe(false);
+    expect(edited.mismatches).toEqual([`traced account ${key}`]);
+  });
+
+  test("sends an account at the hop limit to review instead of freezing it unread", async () => {
+    const { ledger, proposal } = load("yieldblox");
+    const { proposal: shallow } = await buildProposal(ledger, { ...proposal.params, maxDepth: 1 });
+    const atLimit = shallow.accounts.filter((account) => account.depth === 1 && account.address.startsWith("G"));
+    expect(atLimit.length).toBeGreaterThan(0);
+    expect(atLimit.every((account) => account.scope.class !== "candidate")).toBe(true);
+    expect(shallow.freeze.every((address) => !atLimit.some((account) => account.address === address))).toBe(true);
+  });
+
   test("never lists an exchange deposit address as a key to freeze", async () => {
     const { proposal } = load("yieldblox");
     const exchanges = proposal.accounts.filter((account) => account.scope.reason.includes("exchange"));

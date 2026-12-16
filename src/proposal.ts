@@ -62,13 +62,14 @@ export async function verifyProposal(ledger: Ledger, claimed: Proposal): Promise
   const missing = derived.freeze.filter((address) => !claimed.freeze.includes(address));
   // The SLP draft is rendered from the whole file, so the whole file has to be the derived one.
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const failedKeys = new Set(keys.filter((key) => !key.ok).map((key) => key.address));
   const mismatches = [
     ...(same(claimed.stolen, derived.stolen) ? [] : ["stolen value"]),
     ...(claimed.incidentStart === derived.incidentStart ? [] : ["incident start"]),
     ...(same(claimed.notify, derived.notify) ? [] : ["notify list"]),
     ...(same(claimed.review, derived.review) ? [] : ["review list"]),
     ...(same(claimed.upgrade.keysToFreezeHex, derived.upgrade.keysToFreezeHex) || missing.length > 0 || keys.some((key) => !key.ok) ? [] : ["ledger key hex"]),
-    ...derived.accounts.filter((account) => !claimed.freeze.includes(account.address) && !same(claimedByAddress.get(account.address), account)).map((account) => `traced account ${account.address}`),
+    ...derived.accounts.filter((account) => !failedKeys.has(account.address) && !same(claimedByAddress.get(account.address), account)).map((account) => `traced account ${account.address}`),
     ...claimed.accounts.filter((account) => !derivedByAddress.has(account.address)).map((account) => `account ${account.address} is not in the trace`),
   ];
   return { ok: upgradeMatches && keys.every((key) => key.ok) && mismatches.length === 0, keys, missing, mismatches, upgradeMatches };
