@@ -8,7 +8,6 @@
   --muted: oklch(74% 0.022 222);
   --dim: oklch(65% 0.024 226);
   --ice: oklch(85% 0.105 205);
-  --ice-deep: oklch(62% 0.1 212);
   --amber: oklch(81% 0.125 78);
   --slate: oklch(66% 0.025 228);
   --ink: oklch(19% 0.03 230);
@@ -318,7 +317,7 @@ h2 .icon {
 .hero-figure {
   font-family: var(--sans);
   font-variant-numeric: tabular-nums lining-nums;
-  font-size: 88px;
+  font-size: 80px;
   font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.035em;
@@ -380,9 +379,7 @@ h2 .icon {
 }
 
 .table--side .cell:first-child small {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: pretty;
 }
 
 .row:focus-visible,
@@ -406,7 +403,7 @@ h2 .icon {
 }
 
 .row {
-  min-height: 40px;
+  min-height: 36px;
   padding-block: var(--s2);
   background: none;
   border: 0;
@@ -514,7 +511,7 @@ h2 .icon {
 .edge {
   fill: none;
   stroke: var(--slate);
-  stroke-opacity: 0.55;
+  stroke-opacity: 0.36;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
@@ -534,7 +531,7 @@ h2 .icon {
 .edge-flow {
   fill: none;
   stroke: var(--ice);
-  stroke-opacity: 0.55;
+  stroke-opacity: 0.36;
   stroke-linecap: round;
   stroke-dasharray: 3 26;
   animation: flow 5.5s linear infinite;
@@ -1136,6 +1133,13 @@ kbd {
 
   .command {
     position: static;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1599px) {
+  .tagline {
+    display: none;
   }
 }
 

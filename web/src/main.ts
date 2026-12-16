@@ -16,7 +16,7 @@ const MUTE_KEY = "icewrit.muted";
 const TOAST_MS = 4200;
 const SOUND_VOLUME = 0.28;
 const ADDRESS_CHUNK = 28;
-const HEX_CHUNK = 24;
+const HEX_CHUNK = 20;
 const NEW_TAB = '<span class="sr-only"> (opens in a new tab)</span>';
 const ENCODE_HINT = "Upgrade JSON copied. Next: stellar xdr encode --type ConfigUpgradeSet";
 
@@ -308,7 +308,7 @@ function render(): void {
       ? `<div><dt>Theft transaction</dt><dd><a class="mono" href="${EXPLORER}/tx/${seeds[0]}" target="_blank" rel="noreferrer">${seeds[0]!.slice(0, 8)}…${seeds[0]!.slice(-4)}${icon("arrowSquareOut")}${NEW_TAB}</a></dd></div>`
       : `<div><dt>Theft transactions</dt><dd class="mono">${seeds.length}</dd></div>`;
   const reach = desk.nodes.length === 1 ? "1 account, funds never moved on" : `${plural(desk.nodes.length, "account")}, ${plural(desk.laneCount - 1, "hop")}`;
-  const traceEnd = `${utcDate(proposal.params.until)}, ${proposal.params.until.slice(11, 16)} UTC`;
+  const traceEnd = `${utcDate(proposal.params.until)}, <span class="nowrap">${proposal.params.until.slice(11, 16)} UTC</span>`;
   const accountWord = proposal.freeze.length === 1 ? "account" : `${proposal.freeze.length} accounts`;
   const heldOther = desk.frozenOther.map((other) => `${formatUnits(other.amount)} ${other.code}`).join(" and ");
   const hero =

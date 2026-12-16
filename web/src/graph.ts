@@ -59,6 +59,21 @@ function shape(role: NodeRole, at: Point): string {
   return `<rect class="ring" x="${at.x - 13}" y="${at.y - 13}" width="26" height="26" rx="2"/>${mark}`;
 }
 
+/**
+ * Forward edges run level with their source and turn in the channel left of the target lane.
+ * Edges to the same lane or back to an earlier one stay inside the channel left of the source,
+ * so no edge is drawn across a label.
+ */
+function edgePath(from: Point, to: Point): string {
+  if (to.x > from.x) {
+    const turn = to.x - TURN_START;
+    return `M${from.x} ${from.y} H${turn} C${to.x - 10} ${from.y} ${to.x - 26} ${to.y} ${to.x} ${to.y}`;
+  }
+  const channel = from.x - TURN_START + 4;
+  if (to.x === from.x) return `M${from.x} ${from.y} C${channel - 8} ${from.y} ${channel - 8} ${to.y} ${to.x} ${to.y}`;
+  return `M${from.x} ${from.y} C${channel} ${from.y} ${from.x - 6} ${to.y} ${channel} ${to.y} H${to.x}`;
+}
+
 function clip(name: string, isLastLane: boolean): string {
   return !isLastLane && name.length > NAME_MAX ? `${name.slice(0, NAME_MAX - 1)}…` : name;
 }
@@ -92,7 +107,7 @@ function renderInflow(desk: Desk, selected: string): string {
     })
     .join("");
   const source = shortAddress(links[0]!.from);
-  return `<svg class="graph" style="max-width:${Math.round(MIN_WIDTH * 1.2)}px" viewBox="0 0 ${MIN_WIDTH} ${height}" role="group" aria-label="Theft transfers arriving at the account"><text class="lane-name" x="${LANE_LEFT - 15}" y="20">Theft transfers, UTC, from ${escapeHtml(source)}</text><text class="lane-name" x="${at.x - 15}" y="20">Funds never moved on</text><g class="edges">${rows}</g>${nodeMarkup(node, at, selected, true)}</svg>`;
+  return `<svg class="graph" style="max-width:${Math.round(MIN_WIDTH * 1.5)}px" viewBox="0 0 ${MIN_WIDTH} ${height}" role="group" aria-label="Theft transfers arriving at the account"><text class="lane-name" x="${LANE_LEFT - 15}" y="20">Theft transfers, UTC, from ${escapeHtml(source)}</text><text class="lane-name" x="${at.x - 15}" y="20">Funds never moved on</text><g class="edges">${rows}</g>${nodeMarkup(node, at, selected, true)}</svg>`;
 }
 
 export function renderGraph(desk: Desk, selected: string): string {
@@ -125,8 +140,7 @@ export function renderGraph(desk: Desk, selected: string): string {
       // Other assets are scaled among themselves, so they never outweigh the XLM bands.
       const ceiling = edge.asset === "native" ? MAX_EDGE : MAX_OTHER_EDGE;
       const width = MIN_EDGE + (ceiling - MIN_EDGE) * Math.sqrt(share);
-      const turn = Math.max(to.x - TURN_START, from.x);
-      const d = `M${from.x} ${from.y} H${turn} C${to.x - 10} ${from.y} ${to.x - 26} ${to.y} ${to.x} ${to.y}`;
+      const d = edgePath(from, to);
       const classes = ["edge", edge.frozenPath ? "edge--frozen" : "", edge.asset === "native" ? "" : "edge--other"].join(" ");
       const title = `${formatUnits(edge.traced)} ${assetCode(edge.asset)} traced, ${shortAddress(edge.from)} to ${shortAddress(edge.to)}`;
       const flow = edge.frozenPath ? `<path class="edge-flow" d="${d}" stroke-width="${Math.max(width * 0.35, 1)}"/>` : "";
@@ -153,5 +167,5 @@ export function renderGraph(desk: Desk, selected: string): string {
     return `<text class="lane-name" x="${laneX(lane) - 15}" y="20">${name}</text>`;
   }).join("");
 
-  return `<svg class="graph" style="max-width:${Math.round(width * 1.2)}px" viewBox="0 0 ${width} ${height}" role="group" aria-label="Transfers by hop, left to right">${lanes}<g class="edges">${edges}</g>${sourceNote}${nodes}</svg>`;
+  return `<svg class="graph" style="max-width:${Math.round(width * 1.5)}px" viewBox="0 0 ${width} ${height}" role="group" aria-label="Transfers by hop, left to right">${lanes}<g class="edges">${edges}</g>${sourceNote}${nodes}</svg>`;
 }
