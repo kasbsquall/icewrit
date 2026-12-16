@@ -3,12 +3,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { Ledger } from "./ledger.ts";
 import { buildProposal, verifyProposal } from "./proposal.ts";
+import { renderSlpDraft } from "./slp.ts";
 import { SnapshotSource } from "./source.ts";
 import type { Proposal } from "./types.ts";
 
 const USAGE = `icewrit trace  --tx <hash> [--tx <hash>...] --until <ISO time> --snapshot <dir> --out <file>
                [--min-native 50000] [--min-other 5000] [--max-depth 3]
-icewrit verify <proposal.json> --snapshot <dir> [--online]`;
+icewrit verify <proposal.json> --snapshot <dir> [--online]
+icewrit slp    <proposal.json> --title <text> [--out <file>]`;
 
 function short(address: string): string {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -65,8 +67,23 @@ async function runVerify(args: string[]): Promise<void> {
   if (!result.ok) process.exitCode = 1;
 }
 
+function runSlp(args: string[]): Promise<void> {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: { title: { type: "string" }, out: { type: "string" } },
+  });
+  const file = positionals[0];
+  if (!file || !values.title) throw new Error(USAGE);
+  const draft = renderSlpDraft(JSON.parse(readFileSync(file, "utf8")) as Proposal, values.title);
+  if (values.out) writeFileSync(values.out, draft);
+  else console.log(draft);
+  return Promise.resolve();
+}
+
+const COMMANDS: Record<string, (args: string[]) => Promise<void>> = { trace: runTrace, verify: runVerify, slp: runSlp };
 const [command, ...rest] = process.argv.slice(2);
-const run = command === "trace" ? runTrace : command === "verify" ? runVerify : null;
+const run = command ? COMMANDS[command] : undefined;
 if (!run) {
   console.error(USAGE);
   process.exitCode = 2;
