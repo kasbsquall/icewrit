@@ -6,6 +6,8 @@ Since Protocol 26, validators can vote to freeze ledger entries (CAP-77). The vo
 
 **Live desk:** https://kasbsquall.github.io/icewrit/ (both incidents, plus a live trace that runs in your browser against public Horizon; nothing to install, no wallet).
 
+**Video (1 min 55 s):** https://youtu.be/xVL1k6_G7Ag
+
 Given the theft transactions and its default parameters (3 hops, 50,000 XLM), Icewrit derives the exact upgrade entry validators voted in both cases, byte for byte.
 
 | Incident | Input | Icewrit output | What validators voted |
