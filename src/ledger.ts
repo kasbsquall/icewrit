@@ -18,6 +18,7 @@ export interface TxInfo {
 
 export interface AccountFacts {
   firstActivity: string | null;
+  creationSeen: boolean;
   directory: { name: string; tags: string[] } | null;
   balances: Record<AssetId, string>;
 }
@@ -82,8 +83,14 @@ export class Ledger {
       balances[assetOf(balance)] = balance.balance;
     }
     const dir = directory as Row | null;
+    const firstRow = records(first)[0];
     return {
-      firstActivity: records(first)[0]?.created_at ?? null,
+      firstActivity: firstRow?.created_at ?? null,
+      // Public Horizon keeps a rolling window of history. Only its own creation proves an account is new.
+      creationSeen:
+        (firstRow?.type === "create_account" && firstRow.account === address) ||
+        // A sponsored account opens with the sponsor's bracket, in the same transaction as its creation.
+        (firstRow?.type === "begin_sponsoring_future_reserves" && firstRow.sponsored_id === address),
       directory: dir?.name ? { name: dir.name, tags: dir.tags ?? [] } : null,
       balances,
     };

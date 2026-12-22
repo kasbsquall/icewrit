@@ -71,7 +71,7 @@ Shared infrastructure, notify the operator:
 
 Accounts that predate the theft, for human review:
 
-- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (first active 108 days before the theft): 395,045 XLM traced.
+- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (active more than 30 days before the theft): 395,045 XLM traced.
 
 ## Reviewer inputs
 

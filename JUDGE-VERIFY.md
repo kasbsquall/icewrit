@@ -9,7 +9,7 @@ npm install
 npm test
 ```
 
-Expected: `Tests  43 passed (43)`. The tests that carry the claims:
+Expected: `Tests  48 passed (48)`. The tests that carry the claims:
 
 | Claim | Test |
 |---|---|
@@ -28,6 +28,12 @@ npm run icewrit -- verify cases/mercado-bitcoin/proposal.json --snapshot cases/m
 ```
 
 Expected last lines: `VERIFIED: 3 of 3 keys re-derived` and `VERIFIED: 1 of 1 keys re-derived`.
+
+The same check against mainnet as it is today, with no stored data (about 10 seconds each; add `--horizon <url>` to use your own Horizon):
+
+```bash
+npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot /tmp/icewrit-fresh --online
+```
 
 Compare the `configSettingEntryBase64` of each `proposal.json` with the entry published by the validators:
 

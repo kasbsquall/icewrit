@@ -109,7 +109,7 @@ From the single borrow transaction, within the 24 hours after the exploit:
 | Binance Deposits | 3,810,000 | 6.2% | Notify the operator |
 | ChangeNow | 3,920,000 | 6.4% | Notify the operator |
 | StellarBroker Router (contract) | 220,069 | 0.4% | Notify the operator |
-| One account active 108 days before the theft | 395,045 | 0.6% | Human review |
+| One account active more than 30 days before the theft | 395,045 | 0.6% | Human review |
 | Swapped to USDC on the DEX | 4,835,109 | 7.9% | 752,151 USDC still traced |
 
 Source: `cases/yieldblox/proposal.json`. Labels come from the public stellar.expert directory.
@@ -140,6 +140,26 @@ npm run icewrit -- diff earlier-proposal.json later-proposal.json
 
 It lists the keys the later trace adds and the ones it drops.
 
+## A third incident, run blind
+
+Both published freezes are cases where a freeze was the answer. To see what Icewrit does when it is not, it was run once, with the default parameters and no tuning, on the Ultra Token / Aquarius pool theft of 6 December 2026 (three theft transactions, about 75,850 USDC and USDT0 taken from Soroban pools, later swapped to XLM). Validators filed no freeze for it.
+
+```bash
+npm run icewrit -- verify cases/ultra-aquarius/proposal.json --snapshot cases/ultra-aquarius/snapshot
+```
+
+| Where the traced value was at trace end (theft + 24 h) | Amount | Icewrit |
+|---|---:|---|
+| Changelly deposit address | 132,000 XLM | Notify operator |
+| Bybit deposit address | 77,485 XLM | Notify operator |
+| A Soroban contract | 25,917 USDT0 | Notify operator |
+| One account active more than 30 days before the theft | 174,892 XLM | Human review |
+| **Keys proposed for a freeze** | **0** | |
+
+The proposal is empty: every address still holding traced value is an exchange, a contract or an account that predates the theft, and none of those enters a freeze list without a person deciding. `test/blind-case.test.ts` replays it offline.
+
+A fourth run shows a limit. The Comet pool theft of 25 August 2026 happened inside Soroban contracts; from its theft transactions the trace sees only contracts. Seeded with the attacker's two exit payments instead (`b4ed8e91…24f8`, `3daa4753…9645`), it follows 747,800.92 USDC to an address the stellar.expert directory lists as NearIntents, and again proposes no key. Icewrit follows classic operations; value that moves only between contracts has to be picked up where it first reaches an account.
+
 ## How it works
 
 1. **Seed.** Every transfer inside the theft transactions is the stolen value (classic payments and Stellar Asset Contract transfers).
@@ -161,6 +181,8 @@ It lists the keys the later trace adds and the ones it drops.
 SLP-0006 and SLP-0008 list four account keys between them. Icewrit derives all four (`test/cases.test.ts`).
 
 ## Scope
+
+Ledger data and history: by default the trace reads public Horizon, which serves a rolling window of history. `--horizon <url>` points `trace` and `verify --online` at a Horizon you run. An account counts as new only when its own creation is in the history served; one whose creation is not there goes to review, so pruning can never turn a bystander into a freeze candidate. The snapshot folders in `cases/` replay offline whatever any server keeps.
 
 Icewrit prepares and verifies. It does not vote, submit transactions or hold keys.
 

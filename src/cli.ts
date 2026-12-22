@@ -6,12 +6,12 @@ import { diffProposals } from "./diff.ts";
 import { Ledger } from "./ledger.ts";
 import { buildProposal, verifyProposal } from "./proposal.ts";
 import { renderSlpDraft } from "./slp.ts";
-import { SnapshotSource } from "./source.ts";
+import { HORIZON, SnapshotSource } from "./source.ts";
 import type { Proposal } from "./types.ts";
 
 const USAGE = `icewrit trace  --tx <hash> [--tx <hash>...] --until <ISO time> --snapshot <dir> --out <file>
-               [--min-native 50000] [--min-other 5000] [--max-depth 3]
-icewrit verify <proposal.json> --snapshot <dir> [--online]
+               [--min-native 50000] [--min-other 5000] [--max-depth 3] [--horizon <url>]
+icewrit verify <proposal.json> --snapshot <dir> [--online] [--horizon <url>]
 icewrit slp    <proposal.json> --title <text> [--out <file>]
 icewrit anchor <proposal.json> [--deployment anchor/deployment.json] [--args]
 icewrit diff   <earlier.json> <later.json>`;
@@ -31,10 +31,11 @@ async function runTrace(args: string[]): Promise<void> {
       "min-native": { type: "string", default: "50000" },
       "min-other": { type: "string", default: "5000" },
       "max-depth": { type: "string", default: "3" },
+      horizon: { type: "string" },
     },
   });
   if (!values.tx?.length || !values.until || !values.snapshot || !values.out) throw new Error(USAGE);
-  const ledger = new Ledger(new SnapshotSource(values.snapshot, false));
+  const ledger = new Ledger(new SnapshotSource(values.snapshot, false, values.horizon));
   const started = Date.now();
   const { proposal, balances } = await buildProposal(ledger, {
     seedTxs: values.tx,
@@ -58,14 +59,15 @@ async function runVerify(args: string[]): Promise<void> {
   const { values, positionals } = parseArgs({
     args,
     allowPositionals: true,
-    options: { snapshot: { type: "string" }, online: { type: "boolean", default: false } },
+    options: { snapshot: { type: "string" }, online: { type: "boolean", default: false }, horizon: { type: "string" } },
   });
   const file = positionals[0];
   if (!file || !values.snapshot) throw new Error(USAGE);
   const claimed = JSON.parse(readFileSync(file, "utf8")) as Proposal;
   const { params } = claimed;
+  if (values.online) console.log(`ledger data: ${values.horizon ?? HORIZON}, fetched now for anything the snapshot folder lacks`);
   console.log(`inputs: ${params.seedTxs.length} theft transaction(s), trace end ${params.until}, ${params.minNative} XLM or more, ${params.maxDepth} hops`);
-  const result = await verifyProposal(new Ledger(new SnapshotSource(values.snapshot, !values.online)), claimed);
+  const result = await verifyProposal(new Ledger(new SnapshotSource(values.snapshot, !values.online, values.horizon)), claimed);
   for (const key of result.keys) console.log(`${key.ok ? "ok    " : "REJECT"} ${key.address}  ${key.detail}`);
   for (const part of result.mismatches) console.log(`REJECT ${part} differs from what the ledger yields`);
   for (const address of result.missing) console.log(`note   ${address}  supported by the ledger but absent from the proposal`);

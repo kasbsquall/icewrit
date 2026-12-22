@@ -203,7 +203,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "first active 43 days before the theft"
+    "reason": "active more than 30 days before the theft"
    },
    "received": {
     "native": "3510000.0000000"
@@ -444,7 +444,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "first active 108 days before the theft"
+    "reason": "active more than 30 days before the theft"
    },
    "received": {
     "native": "450000.0000000"
@@ -697,7 +697,7 @@
    "depth": 1,
    "scope": {
     "class": "review",
-    "reason": "first active 44 days before the theft"
+    "reason": "active more than 30 days before the theft"
    },
    "received": {
     "native": "200000.0000000"
