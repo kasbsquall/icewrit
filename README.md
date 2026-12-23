@@ -57,7 +57,7 @@ npm run web
 
 Then open http://127.0.0.1:5177. No wallet or account. The desk re-encodes each `ConfigSettingEntry` in the browser with a second encoder (`web/src/check.ts`) and compares it with the entry published in the SLP.
 
-The third tab, **Trace a transaction**, runs the trace live: paste one or more mainnet transaction hashes and the same engine (`src/trace.ts`) reads Horizon from the browser. With the YieldBlox hash it reaches the entry of SLP-0006 in about 9 seconds and 58 requests (measured on 16 Dec 2026; the two real incidents are one click away as examples).
+The tab **Trace a transaction** runs the trace live: paste one or more mainnet transaction hashes and the same engine (`src/trace.ts`) reads Horizon from the browser. With the YieldBlox hash it reaches the entry of SLP-0006 in about 9 seconds and 58 requests (measured on 16 Dec 2026; the two real incidents are one click away as examples).
 
 Run the freeze drill on a local network (needs Docker; the first start takes about 8 minutes while Horizon syncs):
 
@@ -81,7 +81,16 @@ The transcript of our last run (16 Dec 2026) is in `drill/last-run.txt`.
 
 ## On chain
 
-The anchor contract (`anchor/`, Rust, soroban-sdk 30) is deployed on testnet: [`CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF`](https://stellar.expert/explorer/testnet/contract/CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF).
+The anchor contract (`anchor/`, Rust, soroban-sdk 30) is deployed on testnet: [`CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS`](https://stellar.expert/explorer/testnet/contract/CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS).
+
+**Verified build (SEP-55).** The wasm on chain was not built on our machine. GitHub Actions built it from this repository ([`release.yml`](.github/workflows/release.yml)), published it as a [release](https://github.com/kasbsquall/icewrit/releases/tag/v0.1.0_anchor_icewrit-anchor_cli30.1.0) and attested it; we deployed that file. Its sha256 is `9a0142ca40c7143d70f85cb5fb07c5834bcc593705e771a337037259ee590e00`, the hash the ledger reports for the contract, and stellar.expert lists the contract as verified against commit `670c6ea`. Two calls check it without trusting us:
+
+```bash
+curl -s https://api.stellar.expert/explorer/testnet/contract/CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS
+curl -s https://api.github.com/repos/kasbsquall/icewrit/attestations/sha256:9a0142ca40c7143d70f85cb5fb07c5834bcc593705e771a337037259ee590e00
+```
+
+The first answers with the wasm hash and `"validation": {"status": "verified", "repository": "https://github.com/kasbsquall/icewrit", "path": "anchor"}`; the second returns the signed build provenance for that hash.
 
 It takes the ledger keys of a proposal and one receipt hash per key, rebuilds the CAP-77 `ConfigSettingEntry` from the keys on chain, and stores the record under `sha256(entry || receipt hashes)`. The id comes from the content, so a validator who holds a proposal file recomputes it and compares one value. A proposal with a key that has no receipt is refused, and a record never changes. The contract does not judge a trace (it cannot replay ledger history); that is `icewrit verify`.
 
@@ -89,8 +98,8 @@ Both packaged proposals are anchored:
 
 | Proposal | Record id | Transaction | Entry hash the contract computed |
 |---|---|---|---|
-| YieldBlox | `fd88cebb…2e88` | [`042e02f6…c7cb`](https://stellar.expert/explorer/testnet/tx/042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb) | `dfda0aa8…eb57`, the sha256 of the SLP-0006 entry |
-| Mercado Bitcoin | `9bbd7fce…6d89` | [`380d6e30…24a5`](https://stellar.expert/explorer/testnet/tx/380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5) | `a1b2bc55…b045`, the sha256 of the SLP-0008 entry |
+| YieldBlox | `fd88cebb…2e88` | [`4452b62c…ad69`](https://stellar.expert/explorer/testnet/tx/4452b62c2650df0fe35b97149dd808b841d496265d452704ba8570c20320ad69) | `dfda0aa8…eb57`, the sha256 of the SLP-0006 entry |
+| Mercado Bitcoin | `9bbd7fce…6d89` | [`daf90fb2…b109`](https://stellar.expert/explorer/testnet/tx/daf90fb26e229df99708fdf0e42c32b97491d095ea5a329303f0f7737510b109) | `a1b2bc55…b045`, the sha256 of the SLP-0008 entry |
 
 Check it yourself (reads the contract with a simulated call; nothing is signed):
 
@@ -98,9 +107,9 @@ Check it yourself (reads the contract with a simulated call; nothing is signed):
 npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/deployment.json
 ```
 
-Expected last line: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal (3 keys, 3 receipts, ...)`. Edit a receipt in the file and the id changes, so the same command answers `NOT ANCHORED`.
+Expected last line: `ANCHORED: testnet contract CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS holds this proposal (3 keys, 3 receipts, ...)`. Edit a receipt in the file and the id changes, so the same command answers `NOT ANCHORED`.
 
-Testnet is reset from time to time. `anchor/deploy.sh <digest-file> <log-dir>` rebuilds, redeploys and re-anchors (one digest line per proposal, from `npm run --silent icewrit -- anchor <proposal.json> --args`); the ids above are from 16 Dec 2026 (`anchor/deployment.json`).
+Testnet is reset from time to time. `anchor/deploy.sh <digest-file> <log-dir>` rebuilds, redeploys and re-anchors (one digest line per proposal, from `npm run --silent icewrit -- anchor <proposal.json> --args`); the ids above are from 23 Dec 2026 (`anchor/deployment.json`, which also keeps the first deployment of 16 Dec).
 
 ## What the YieldBlox replay shows
 
@@ -175,7 +184,7 @@ A fourth run shows a limit. The Comet pool theft of 25 August 2026 happened insi
 
 | Stellar feature | Where | Evidence |
 |---|---|---|
-| Soroban contract on testnet | `anchor/src/lib.rs` | contract `CDNBB4LM…`, 7 tests, two anchored proposals |
+| Soroban contract on testnet | `anchor/src/lib.rs` | contract `CDKPRSLJ…`, attested build (SEP-55), 7 tests, two anchored proposals |
 | CAP-77 frozen ledger keys (Protocol 26) | `src/xdr.ts`, `src/proposal.ts` | byte-identical to SLP-0006 and SLP-0008 (`test/xdr.test.ts`) |
 | Stellar Asset Contract transfers | `src/ledger.ts` (`invoke_host_function` balance changes) | the 61.2M XLM borrow from the Blend pool contract is the YieldBlox seed |
 | Path payments on the Stellar DEX | `src/trace.ts` | 752,151 USDC traced through swaps |

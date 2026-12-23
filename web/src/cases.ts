@@ -35,7 +35,7 @@ export const CASES: IncidentCase[] = [
         "AAAAEgAAAAMAAAAoAAAAAAAAAABd+tF6m5T7FBZQJot9W4YB+0PbqPHRAJ4BaUv4J8hcLQAAACgAAAAAAAAAACY4L/7+WaTCYSG4GHbKdBpgGtkdG8NieqIa8lNxnqgGAAAAKAAAAAAAAAAAkufKDUjphlqp3T68WsdnG/a+zS7jNxw/88HvtP4a7OEAAAAA",
     },
     verifyCommand: "npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot cases/yieldblox/snapshot",
-    anchorTx: "042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb",
+    anchorTx: "4452b62c2650df0fe35b97149dd808b841d496265d452704ba8570c20320ad69",
   },
   {
     id: "mercado-bitcoin",
@@ -49,7 +49,7 @@ export const CASES: IncidentCase[] = [
       entryBase64: "AAAAEgAAAAEAAAAoAAAAAAAAAADviKPIc2AO4maK4edspk6Da70znB9LlfIl5RUHKyqZmQAAAAA=",
     },
     verifyCommand: "npm run icewrit -- verify cases/mercado-bitcoin/proposal.json --snapshot cases/mercado-bitcoin/snapshot",
-    anchorTx: "380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5",
+    anchorTx: "daf90fb26e229df99708fdf0e42c32b97491d095ea5a329303f0f7737510b109",
   },
   {
     id: "ultra-aquarius",

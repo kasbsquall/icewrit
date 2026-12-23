@@ -54,23 +54,32 @@ http://127.0.0.1:5177 shows both freezes and the third incident run blind. Click
 
 ## 5. Check the on-chain anchor (testnet)
 
-Contract: [`CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF`](https://stellar.expert/explorer/testnet/contract/CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF), deployed in [`c03cfa97…64c4`](https://stellar.expert/explorer/testnet/tx/c03cfa97e329e9ae5df6502bd33f72cec11b3947ce07f65378439fe0ccea64c4). Anchoring transactions: [YieldBlox](https://stellar.expert/explorer/testnet/tx/042e02f60e013e9b09156ff060c1be2ca9e2b0b6da40dfe4e183a437979dc7cb), [Mercado Bitcoin](https://stellar.expert/explorer/testnet/tx/380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5).
+Contract: [`CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS`](https://stellar.expert/explorer/testnet/contract/CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS), deployed in [`c5f0f525…a66a`](https://stellar.expert/explorer/testnet/tx/c5f0f52563d6fae42ec72c0fe5537f96fb37a48fb84c727a57e8a849e31ba66a). Anchoring transactions: [YieldBlox](https://stellar.expert/explorer/testnet/tx/4452b62c2650df0fe35b97149dd808b841d496265d452704ba8570c20320ad69), [Mercado Bitcoin](https://stellar.expert/explorer/testnet/tx/daf90fb26e229df99708fdf0e42c32b97491d095ea5a329303f0f7737510b109).
 
 ```bash
 npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/deployment.json
 npm run icewrit -- anchor cases/mercado-bitcoin/proposal.json --deployment anchor/deployment.json
 ```
 
-Expected last line of each: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal`. The command computes the record id from the file, reads the record from the contract through Soroban RPC with a simulated call, and compares keys, receipt hashes and the entry hash the contract computed on chain. With the Stellar CLI (30 or later) and any funded testnet identity you can ask the contract directly:
+Expected last line of each: `ANCHORED: testnet contract CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS holds this proposal`. The command computes the record id from the file, reads the record from the contract through Soroban RPC with a simulated call, and compares keys, receipt hashes and the entry hash the contract computed on chain. With the Stellar CLI (30 or later) and any funded testnet identity you can ask the contract directly:
 
 ```bash
 stellar keys generate judge --network testnet --fund
-stellar contract invoke --id CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF --network testnet --source-account judge -- entry_hash --keys '["0000000000000000ef88a3c873600ee2668ae1e76ca64e836bbd339c1f4b95f225e515072b2a9999"]'
+stellar contract invoke --id CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS --network testnet --source-account judge -- entry_hash --keys '["0000000000000000ef88a3c873600ee2668ae1e76ca64e836bbd339c1f4b95f225e515072b2a9999"]'
 ```
 
 It returns `a1b2bc55dbcde0f4b0ca385ca69d596f4816cef912f60b4ab9fdd6e16e6ab045`, the sha256 of the entry published in SLP-0008.
 
 Contract tests: `cd anchor && cargo test` (7 tests; on Windows use WSL or Linux, the GNU linker rejects the test library).
+
+The contract is a verified build (SEP-55): GitHub Actions compiled the wasm from this repository, attested it, and that file is what runs on chain.
+
+```bash
+curl -s https://api.stellar.expert/explorer/testnet/contract/CDKPRSLJ4CWICJTU2MVPFMDCRUZU2S6IBYIOCIXOEA7LRO3AVAHXQDLS
+curl -s https://api.github.com/repos/kasbsquall/icewrit/attestations/sha256:9a0142ca40c7143d70f85cb5fb07c5834bcc593705e771a337037259ee590e00
+```
+
+Expected: the first shows `"wasm": "9a0142ca…"` and `"validation": {"status": "verified", …}`; the second returns the build provenance, whose subject digest is that same hash and whose source is this repository.
 
 ## 6. Freeze drill on a local network (optional, needs Docker)
 
@@ -89,7 +98,7 @@ Votes the packaged YieldBlox entry on a local stellar-core 30 through core's own
 | Theft transactions | Real mainnet hashes, listed in `params.seedTxs` of each proposal |
 | The live trace tab | Real: reads `horizon.stellar.org` at the moment you press Trace |
 | The freeze drill | A local network. A CAP-77 freeze on mainnet or testnet takes a validator vote, which a hackathon project cannot and should not trigger |
-| The anchor contract | Deployed on testnet by us on 16 Dec 2026 (step 5). It is a commitment to keys and receipts, not a judge of the trace |
+| The anchor contract | Built and attested by GitHub Actions, deployed on testnet by us on 23 Dec 2026 (step 5). It is a commitment to keys and receipts, not a judge of the trace |
 
 ## Where Icewrit stops
 
