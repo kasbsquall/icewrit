@@ -6,7 +6,7 @@
 
 Since Protocol 26, validators can vote to freeze ledger entries (CAP-77). The vote is on a short proposal, an SLP, that carries the list of keys. They have done it twice: [SLP-0006](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0006.md) (YieldBlox, 61.2M XLM borrowed against a manipulated oracle) and [SLP-0008](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0008.md) (Mercado Bitcoin hot wallet). SLP-0006 (created 7 May 2026) moved a block that tier-1 validators already held at the overlay layer into network configuration; SLP-0008 was filed on the day of the theft. In both, the key list and its rationale were written by the people answering the incident. Icewrit is for them and for the validators who decide what to vote: it makes the list reproducible, and it shows what was left out and why. SLP-0006 names the risk itself: *"freezing an account entry that is not in scope for this incident response"*.
 
-**Live desk:** https://kasbsquall.github.io/icewrit/ (both incidents, plus a live trace that runs in your browser against public Horizon; nothing to install, no wallet).
+**Live desk:** https://kasbsquall.github.io/icewrit/ (both freezes, the third incident run blind, plus a live trace that runs in your browser against public Horizon; nothing to install, no wallet).
 
 **Video (1 min 55 s):** https://youtu.be/xVL1k6_G7Ag
 
@@ -49,7 +49,7 @@ Render the SLP draft:
 npm run icewrit -- slp cases/yieldblox/proposal.json --title "Freeze YieldBlox Exploit Stellar Accounts"
 ```
 
-Open the freeze desk, the web view of both incidents (money flow by hop, the keys to freeze with their trace receipts, and the accounts set aside for the operator or for review):
+Open the freeze desk, the web view of the three incidents (money flow by hop, the keys to freeze with their trace receipts, and the accounts set aside for the operator or for review):
 
 ```bash
 npm run web

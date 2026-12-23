@@ -9,7 +9,7 @@ npm install
 npm test
 ```
 
-Expected: `Tests  48 passed (48)`. The tests that carry the claims:
+Expected: `Tests  49 passed (49)`. The tests that carry the claims:
 
 | Claim | Test |
 |---|---|
@@ -50,7 +50,7 @@ Open `cases/yieldblox/proposal.json`, change any amount (a receipt, the stolen t
 npm run web
 ```
 
-http://127.0.0.1:5177 shows both incidents. Click any account to read its trace receipt. The tab **Trace a transaction** runs the trace live against mainnet Horizon from your browser: click the "YieldBlox, 1 hash" example and then Trace. It should end with "identical, byte for byte, to SLP-0006" (about 9 seconds, 58 requests when measured on 16 Dec 2026).
+http://127.0.0.1:5177 shows both freezes and the third incident run blind. Click any account to read its trace receipt. The tab **Trace a transaction** runs the trace live against mainnet Horizon from your browser: click the "YieldBlox, 1 hash" example and then Trace. It should end with "identical, byte for byte, to SLP-0006" (about 9 seconds, 58 requests when measured on 16 Dec 2026).
 
 ## 5. Check the on-chain anchor (testnet)
 

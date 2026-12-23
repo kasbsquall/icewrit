@@ -138,6 +138,7 @@ small {
 }
 
 .brand-sub {
+  white-space: nowrap;
   color: var(--muted);
   padding-left: var(--s4);
   border-left: 1px solid var(--line-strong);
@@ -1294,5 +1295,34 @@ kbd {
 
   .edge {
     stroke-dashoffset: 0;
+  }
+}
+
+/* Four tabs and three actions need the full row before the strapline does. */
+@media (max-width: 1640px) {
+  .topbar .brand-sub {
+    display: none;
+  }
+}
+
+.topbar .tab,
+.top-actions .ghost {
+  white-space: nowrap;
+}
+
+/* Between phone and desktop the tabs take their own row instead of pushing the page wide. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+    padding: var(--s2) 0;
+  }
+
+  .tabs {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: auto;
   }
 }

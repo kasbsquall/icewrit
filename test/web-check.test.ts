@@ -23,11 +23,19 @@ describe("browser encoder of the freeze desk", () => {
   test("re-encodes both stored proposals to the entry published in their SLP", () => {
     for (const incident of CASES) {
       const { proposal, slp } = incident;
+      if (!slp) continue;
       const check = checkEntry(proposal.freeze, proposal.upgrade.keysToFreezeHex, proposal.upgrade.configSettingEntryBase64, slp.entryBase64);
       expect(check.matchesStored).toBe(true);
       expect(check.matchesPublished).toBe(true);
       expect([...check.keyMatches.values()].every(Boolean)).toBe(true);
     }
+  });
+
+  test("the incident with no published freeze re-encodes to an empty entry", () => {
+    const blind = CASES.find((incident) => incident.slp === null)!;
+    const check = checkEntry(blind.proposal.freeze, blind.proposal.upgrade.keysToFreezeHex, blind.proposal.upgrade.configSettingEntryBase64, null);
+    expect(blind.proposal.freeze).toHaveLength(0);
+    expect(check.matchesStored).toBe(true);
   });
 
   test("rejects an address with a broken checksum", () => {
@@ -39,7 +47,7 @@ describe("browser encoder of the freeze desk", () => {
   test("reports a mismatch when a key is swapped for a bystander", () => {
     const proposal = load("yieldblox");
     const bystander = load("mercado-bitcoin").freeze[0]!;
-    const check = checkEntry([bystander, ...proposal.freeze.slice(1)], proposal.upgrade.keysToFreezeHex, proposal.upgrade.configSettingEntryBase64, CASES[0]!.slp.entryBase64);
+    const check = checkEntry([bystander, ...proposal.freeze.slice(1)], proposal.upgrade.keysToFreezeHex, proposal.upgrade.configSettingEntryBase64, CASES[0]!.slp!.entryBase64);
     expect(check.matchesStored).toBe(false);
     expect(check.keyMatches.get(bystander)).toBe(false);
   });

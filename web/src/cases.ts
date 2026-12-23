@@ -1,6 +1,7 @@
 import type { Proposal } from "../../src/types.ts";
 import yieldblox from "../../cases/yieldblox/proposal.json" with { type: "json" };
 import mercadoBitcoin from "../../cases/mercado-bitcoin/proposal.json" with { type: "json" };
+import ultraAquarius from "../../cases/ultra-aquarius/proposal.json" with { type: "json" };
 
 export interface IncidentCase {
   id: string;
@@ -9,8 +10,10 @@ export interface IncidentCase {
   title: string;
   date: string;
   proposal: Proposal;
-  /** The limits proposal validators voted, and the ConfigSettingEntry it publishes. */
-  slp: { name: string; url: string; entryBase64: string };
+  /** The limits proposal validators voted, and the ConfigSettingEntry it publishes; null when none was filed. */
+  slp: { name: string; url: string; entryBase64: string } | null;
+  /** Shown in place of the SLP comparison when no freeze was filed for the incident. */
+  note?: string;
   verifyCommand: string;
   /** Transaction that anchored this proposal in the testnet contract (anchor/deployment.json). */
   anchorTx?: string;
@@ -47,5 +50,15 @@ export const CASES: IncidentCase[] = [
     },
     verifyCommand: "npm run icewrit -- verify cases/mercado-bitcoin/proposal.json --snapshot cases/mercado-bitcoin/snapshot",
     anchorTx: "380d6e30239c3d4413b2137c88ce19de58f576e86116f8595e9969898ee524a5",
+  },
+  {
+    id: "ultra-aquarius",
+    name: "Aquarius",
+    title: "Ultra Token / Aquarius pools, run blind",
+    date: "6 Dec 2026",
+    proposal: ultraAquarius as unknown as Proposal,
+    slp: null,
+    note: "Run blind with the default parameters. Validators filed no freeze and Icewrit proposes none",
+    verifyCommand: "npm run icewrit -- verify cases/ultra-aquarius/proposal.json --snapshot cases/ultra-aquarius/snapshot",
   },
 ];

@@ -26,7 +26,7 @@ const LIVE_PARAMS = { minNative: "50000", minOther: "5000", maxDepth: 3 };
 const EXAMPLES = CASES.map((incident) => ({ name: incident.name, hashes: incident.proposal.params.seedTxs, until: incident.proposal.params.until }));
 
 /** A packaged incident, or a live trace, which may have no published SLP to compare with. */
-type Incident = Omit<IncidentCase, "slp"> & { slp: IncidentCase["slp"] | null; isLive?: boolean };
+type Incident = IncidentCase & { isLive?: boolean };
 
 interface State {
   caseIndex: number;
@@ -214,6 +214,9 @@ function receiptPanel(desk: Desk, check: EntryCheck, node: DeskNode): string {
 
 function verdictText(incident: Incident, check: EntryCheck, isMatch: boolean): string {
   const { slp } = incident;
+  if (!slp && incident.note && isMatch) {
+    return `<span class="match-long">${escapeHtml(incident.note)}</span><span class="match-short">No freeze proposed</span>`;
+  }
   if (!slp) {
     return isMatch
       ? `<span class="match-long">Traced from Horizon in this browser just now. No SLP is published for these transactions; the copied command repeats the trace with the CLI encoder</span><span class="match-short">Traced live, no SLP to compare</span>`
@@ -323,7 +326,7 @@ function render(): void {
         <p class="hero-amount mono">${formatUnits(desk.frozenNative)} of ${formatUnits(desk.stolenNative)} XLM at trace end, ${traceEnd}${heldOther ? `<br>also holds ${heldOther}` : ""}</p>`
       : `<p class="hero-figure">${proposal.freeze.length}</p>
         <p class="hero-label">${proposal.freeze.length === 1 ? "account" : "accounts"} to freeze</p>
-        <p class="hero-amount mono">${heldOther ? `holding ${heldOther} at trace end, ${traceEnd}` : `no traced value held at trace end, ${traceEnd}`}</p>`;
+        <p class="hero-amount mono">${heldOther ? `holding ${heldOther} at trace end, ${traceEnd}` : proposal.freeze.length === 0 ? `the traced value sits with operators or awaits review at trace end, ${traceEnd}` : `no traced value held at trace end, ${traceEnd}`}</p>`;
   const again = incident.isLive ? `<button class="ghost" data-action="new-trace">${icon("crosshair")}New trace</button>` : "";
   const notify = desk.nodes.filter((node) => node.role === "notify");
   const review = desk.nodes.filter((node) => node.role === "review");
@@ -465,7 +468,7 @@ async function runTrace(): Promise<void> {
     const until = await resolveUntil(ledger, hashes, live.until);
     const proposal = await proposalFromTrace(ledger, { seedTxs: hashes, until, ...LIVE_PARAMS });
     if (runId !== live.runId) return;
-    const known = CASES.find((incident) => incident.slp.entryBase64 === proposal.upgrade.configSettingEntryBase64);
+    const known = CASES.find((incident) => incident.slp?.entryBase64 === proposal.upgrade.configSettingEntryBase64);
     live.seconds = (Date.now() - started) / 1000;
     live.incident = {
       id: "live",

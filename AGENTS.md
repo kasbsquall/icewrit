@@ -2,7 +2,7 @@
 
 ## How to run
 
-- Node >= 22.12. `npm install`, then `npm test` (48 tests, offline, about 3 seconds).
+- Node >= 22.12. `npm install`, then `npm test` (49 tests, offline, about 3 seconds).
 - Type check: `npm run typecheck`.
 - CLI: `npm run icewrit -- <trace|verify|slp> ...` (see README).
 - Freeze desk (web): `npm run web`, then http://127.0.0.1:5177. Production build: `npm run web:build` (output in `dist-web/`).
