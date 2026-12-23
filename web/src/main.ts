@@ -246,7 +246,11 @@ function topbar(): string {
   return `<header class="topbar">
     <span class="brand">${icon("snowflake")}Icewrit</span><span class="brand-sub">From a theft transaction to a vote-ready freeze list</span>
     <nav class="tabs" aria-label="Incidents">${tabs}${liveTab}</nav>
-    <button class="ghost ghost--sound" data-action="mute" aria-pressed="${!state.isMuted}">${icon(state.isMuted ? "speakerSlash" : "speakerHigh")}Sound</button>
+    <span class="top-actions">
+      <a class="ghost" href="https://github.com/kasbsquall/icewrit" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="ghost" href="https://youtu.be/xVL1k6_G7Ag" target="_blank" rel="noopener">Video<span class="sr-only"> (opens in a new tab)</span></a>
+      <button class="ghost ghost--sound" data-action="mute" aria-pressed="${!state.isMuted}">${icon(state.isMuted ? "speakerSlash" : "speakerHigh")}Sound</button>
+    </span>
   </header>`;
 }
 

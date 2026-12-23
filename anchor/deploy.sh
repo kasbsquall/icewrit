@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the anchor contract, deploys it on testnet and anchors the proposals listed in a
 # digest file (one line per proposal: name|id|keys JSON|receipts JSON, from
-# `npm run icewrit -- anchor <proposal.json> --args`). Needs stellar-cli 30 and a funded
+# `npm run --silent icewrit -- anchor <proposal.json> --args`, where name is the case folder). Needs stellar-cli 30 and a funded
 # testnet identity; creates one named "icewrit" if it does not exist.
 #
 #   anchor/deploy.sh <digest-file> <log-dir>

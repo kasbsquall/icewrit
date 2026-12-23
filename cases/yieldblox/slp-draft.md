@@ -33,7 +33,7 @@ The `keysToUnfreeze` value is empty.
 
 ### Freeze GBO7VUL2TOKPWFAWKATIW7K3QYA7WQ63VDY5CAE6AFUUX6BHZBOC2WXC
 
-Hop 0 from the theft. Holds 45,068,235 XLM of traced value at the end of the window (new account funded with traced value).
+Hop 0 from the theft. Holds 45,068,234 XLM of traced value at the end of the window (new account funded with traced value).
 
 Transactions:
 
@@ -52,11 +52,11 @@ Transactions:
 
 ### Freeze GCJOPSQNJDUYMWVJ3U7LYWWHM4N7NPWNF3RTOHB76PA67NH6DLWODES4
 
-Hop 2 from the theft. Holds 500,007 XLM of traced value at the end of the window (new account funded with traced value).
+Hop 2 from the theft. Holds 500,006 XLM of traced value at the end of the window (new account funded with traced value).
 
 Transactions:
 
-- 500,007 XLM traced from `GATD` (create account), 2026-02-22T02:26:15Z [a9c3a68d47975beab4d7e26da1bf9bb305fd3c7f1d2de68b2b03104edb6211bf](https://stellar.expert/explorer/public/tx/a9c3a68d47975beab4d7e26da1bf9bb305fd3c7f1d2de68b2b03104edb6211bf)
+- 500,006 XLM traced from `GATD` (create account), 2026-02-22T02:26:15Z [a9c3a68d47975beab4d7e26da1bf9bb305fd3c7f1d2de68b2b03104edb6211bf](https://stellar.expert/explorer/public/tx/a9c3a68d47975beab4d7e26da1bf9bb305fd3c7f1d2de68b2b03104edb6211bf)
 
 ## Out of Scope
 
@@ -67,11 +67,11 @@ Shared infrastructure, notify the operator:
 - `GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6` (Binance Deposits, listed as exchange, memo-required in the stellar.expert directory): 3,810,000 XLM traced.
 - `GDBIXGZ3EKI3M4DBM65ADLHVNYIOG7JXGOHW5DHUZQAXPORY3QNO2PNY` (ChangeNow, listed as exchange, memo-required in the stellar.expert directory): 3,920,000 XLM traced.
 - `CAOTMWRKNMV5GWSVOMWCTCM5ZZFEQFUSWNLCZXA2KAXD4YG5A4DIPNFT` (contract: its balance belongs to many users): 752,151 USDC traced.
-- `CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ` (StellarBroker Router, contract: its balance belongs to many users): 220,069 XLM traced.
+- `CBWP275BNGLHWFTQVB6QHA67MLX7WTX6YZ5LNSUVOK7W2TMKWX7OPYOJ` (StellarBroker Router, contract: its balance belongs to many users): 220,068 XLM traced.
 
 Accounts that predate the theft, for human review:
 
-- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (active more than 30 days before the theft): 395,045 XLM traced.
+- `GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB` (active more than 30 days before the theft): 395,044 XLM traced.
 
 ## Reviewer inputs
 

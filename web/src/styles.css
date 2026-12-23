@@ -183,8 +183,14 @@ small {
   background: var(--panel);
 }
 
-.ghost--sound {
+.top-actions {
+  display: flex;
+  gap: var(--s2);
   margin-left: auto;
+}
+
+.top-actions a.ghost {
+  text-decoration: none;
 }
 
 .ghost {

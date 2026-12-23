@@ -1,5 +1,7 @@
 # Icewrit
 
+[![ci](https://github.com/kasbsquall/icewrit/actions/workflows/ci.yml/badge.svg)](https://github.com/kasbsquall/icewrit/actions/workflows/ci.yml)
+
 **No key without a trace.** Paste the transaction of a hack on Stellar. Icewrit returns the list of accounts to freeze, ready for the validator vote, and for every account the chain of transfers that ties it to the theft. Any validator re-derives that chain from public ledger data before voting. A person still decides and signs; Icewrit makes the list checkable.
 
 Since Protocol 26, validators can vote to freeze ledger entries (CAP-77). The vote is on a short proposal, an SLP, that carries the list of keys. They have done it twice: [SLP-0006](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0006.md) (YieldBlox, 61.2M XLM borrowed against a manipulated oracle) and [SLP-0008](https://github.com/stellar/stellar-protocol/blob/master/limits/slp-0008.md) (Mercado Bitcoin hot wallet). SLP-0006 (created 7 May 2026) moved a block that tier-1 validators already held at the overlay layer into network configuration; SLP-0008 was filed on the day of the theft. In both, the key list and its rationale were written by the people answering the incident. Icewrit is for them and for the validators who decide what to vote: it makes the list reproducible, and it shows what was left out and why. SLP-0006 names the risk itself: *"freezing an account entry that is not in scope for this incident response"*.
@@ -7,6 +9,8 @@ Since Protocol 26, validators can vote to freeze ledger entries (CAP-77). The vo
 **Live desk:** https://kasbsquall.github.io/icewrit/ (both incidents, plus a live trace that runs in your browser against public Horizon; nothing to install, no wallet).
 
 **Video (1 min 55 s):** https://youtu.be/xVL1k6_G7Ag
+
+[![The freeze desk on the YieldBlox incident: 78.5% of the stolen XLM in the three accounts to freeze, the money flow by hop, and the trace receipt of one key](docs/desk.png)](https://kasbsquall.github.io/icewrit/)
 
 Given the theft transactions and its default parameters (3 hops, 50,000 XLM), Icewrit derives the exact upgrade entry validators voted in both cases, byte for byte.
 
@@ -36,10 +40,7 @@ Expected last line: `VERIFIED: 3 of 3 keys re-derived` and `VERIFIED: 1 of 1 key
 Re-run the YieldBlox trace from the exploit hash (replays from the snapshot; delete the folder to hit Horizon live):
 
 ```bash
-npm run icewrit -- trace \
-  --tx 3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657 \
-  --until 2026-02-23T00:00:00Z \
-  --snapshot cases/yieldblox/snapshot --out /tmp/proposal.json
+npm run icewrit -- trace --tx 3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657 --until 2026-02-23T00:00:00Z --snapshot cases/yieldblox/snapshot --out proposal.out.json
 ```
 
 Render the SLP draft:
@@ -99,7 +100,7 @@ npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/depl
 
 Expected last line: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal (3 keys, 3 receipts, ...)`. Edit a receipt in the file and the id changes, so the same command answers `NOT ANCHORED`.
 
-Testnet is reset from time to time. `anchor/deploy.sh` rebuilds, redeploys and re-anchors; the ids above are from 16 Dec 2026 (`anchor/deployment.json`).
+Testnet is reset from time to time. `anchor/deploy.sh <digest-file> <log-dir>` rebuilds, redeploys and re-anchors (one digest line per proposal, from `npm run --silent icewrit -- anchor <proposal.json> --args`); the ids above are from 16 Dec 2026 (`anchor/deployment.json`).
 
 ## What the YieldBlox replay shows
 
@@ -110,8 +111,8 @@ From the single borrow transaction, within the 24 hours after the exploit:
 | Three attacker accounts | 48,069,055 | 78.5% | **Freeze** (the three keys of SLP-0006) |
 | Binance Deposits | 3,810,000 | 6.2% | Notify the operator |
 | ChangeNow | 3,920,000 | 6.4% | Notify the operator |
-| StellarBroker Router (contract) | 220,069 | 0.4% | Notify the operator |
-| One account active more than 30 days before the theft | 395,045 | 0.6% | Human review |
+| StellarBroker Router (contract) | 220,068 | 0.4% | Notify the operator |
+| One account active more than 30 days before the theft | 395,044 | 0.6% | Human review |
 | Swapped to USDC on the DEX | 4,835,109 | 7.9% | 752,151 USDC still traced |
 
 Source: `cases/yieldblox/proposal.json`. Labels come from the public stellar.expert directory.
@@ -137,7 +138,7 @@ The defaults (3 hops, 50,000 XLM) sit inside the stable region. Two hops is too 
 To re-run while funds are still moving, trace again with a later `--until` and compare:
 
 ```bash
-npm run icewrit -- diff earlier-proposal.json later-proposal.json
+npm run icewrit -- diff cases/yieldblox/proposal.json proposal.out.json
 ```
 
 It lists the keys the later trace adds and the ones it drops.

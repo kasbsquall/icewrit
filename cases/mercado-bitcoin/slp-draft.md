@@ -9,7 +9,7 @@ Status: Draft
 
 ## Summary
 
-This proposal freezes 1 account entry using the frozen ledger key mechanism defined in CAP-0077. Value taken: 6,717,500 XLM, 978,690 USDC, 10,468 EURC, starting 2026-11-02T06:27:24Z.
+This proposal freezes 1 account entry using the frozen ledger key mechanism defined in CAP-0077. Value taken: 6,717,500 XLM, 978,689 USDC, 10,468 EURC, starting 2026-11-02T06:27:24Z.
 
 ## Proposed Settings
 
@@ -37,7 +37,7 @@ Transactions:
 
 - 6,717,490 XLM taken in the theft, 2026-11-02T06:28:19Z [869b6976c19eb51e41d266aa4b5945ad1a63719c8a4dc70e19e41181be898238](https://stellar.expert/explorer/public/tx/869b6976c19eb51e41d266aa4b5945ad1a63719c8a4dc70e19e41181be898238)
 - 959,699 USDC taken in the theft, 2026-11-02T06:37:29Z [61199164ab3e7349661b13828d9c32b965e07c2594c7bba614616850817da178](https://stellar.expert/explorer/public/tx/61199164ab3e7349661b13828d9c32b965e07c2594c7bba614616850817da178)
-- 18,991 USDC taken in the theft, 2026-11-02T06:47:34Z [093699350051a5291bebcbbc2da01c9bfb1320384786d6ed157db2eed0e69c01](https://stellar.expert/explorer/public/tx/093699350051a5291bebcbbc2da01c9bfb1320384786d6ed157db2eed0e69c01)
+- 18,990 USDC taken in the theft, 2026-11-02T06:47:34Z [093699350051a5291bebcbbc2da01c9bfb1320384786d6ed157db2eed0e69c01](https://stellar.expert/explorer/public/tx/093699350051a5291bebcbbc2da01c9bfb1320384786d6ed157db2eed0e69c01)
 - and 3 more receipt link(s) in the proposal file
 
 ## Out of Scope

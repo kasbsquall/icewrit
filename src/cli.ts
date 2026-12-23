@@ -1,5 +1,6 @@
 #!/usr/bin/env -S npx tsx
 import { readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { anchorDigest, compareAnchor, readAnchor } from "./anchor.ts";
 import { diffProposals } from "./diff.ts";
@@ -76,7 +77,7 @@ async function runVerify(args: string[]): Promise<void> {
   if (!result.ok) process.exitCode = 1;
 }
 
-function runSlp(args: string[]): Promise<void> {
+async function runSlp(args: string[]): Promise<void> {
   const { values, positionals } = parseArgs({
     args,
     allowPositionals: true,
@@ -87,7 +88,6 @@ function runSlp(args: string[]): Promise<void> {
   const draft = renderSlpDraft(JSON.parse(readFileSync(file, "utf8")) as Proposal, values.title);
   if (values.out) writeFileSync(values.out, draft);
   else console.log(draft);
-  return Promise.resolve();
 }
 
 interface Deployment {
@@ -104,8 +104,8 @@ async function runAnchor(args: string[]): Promise<void> {
   if (!file) throw new Error(USAGE);
   const digest = anchorDigest(JSON.parse(readFileSync(file, "utf8")) as Proposal);
   if (values.args) {
-    // One line for anchor/deploy.sh: id, then the two JSON arguments of the contract call.
-    console.log([digest.id, JSON.stringify(digest.keys), JSON.stringify(digest.receipts)].join("|"));
+    // One line for anchor/deploy.sh: case name, id, then the two JSON arguments of the contract call.
+    console.log([basename(dirname(resolve(file))), digest.id, JSON.stringify(digest.keys), JSON.stringify(digest.receipts)].join("|"));
     return;
   }
   console.log(`id        ${digest.id}\nentry     ${digest.entry}`);
@@ -128,7 +128,7 @@ async function runAnchor(args: string[]): Promise<void> {
 }
 
 /** Compares two traces of one incident: which keys a later trace adds or drops. */
-function runDiff(args: string[]): Promise<void> {
+async function runDiff(args: string[]): Promise<void> {
   const [first, second] = args;
   if (!first || !second) throw new Error(USAGE);
   const earlier = JSON.parse(readFileSync(first, "utf8")) as Proposal;
@@ -140,7 +140,6 @@ function runDiff(args: string[]): Promise<void> {
   for (const address of diff.notifyAdded) console.log(`+ notify  ${address}`);
   for (const address of diff.reviewAdded) console.log(`+ review  ${address}`);
   console.log(`${diff.kept.length} key(s) unchanged, ${diff.added.length} added, ${diff.dropped.length} dropped`);
-  return Promise.resolve();
 }
 
 const COMMANDS: Record<string, (args: string[]) => Promise<void>> = { trace: runTrace, verify: runVerify, slp: runSlp, anchor: runAnchor, diff: runDiff };

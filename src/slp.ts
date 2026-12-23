@@ -1,4 +1,5 @@
 /** Renders a proposal as an SLP draft, following the layout of limits/slp-0006.md and slp-0008.md. */
+import { formatWhole, toStroops } from "./amount.ts";
 import type { Proposal, ReceiptLink, TracedAccount } from "./types.ts";
 
 const EXPLORER = "https://stellar.expert/explorer/public";
@@ -10,18 +11,18 @@ function assetLabel(asset: string): string {
 }
 
 function amounts(record: Record<string, string>): string {
-  const parts = Object.entries(record).map(([asset, value]) => `${Number(value).toLocaleString("en-US", { maximumFractionDigits: 0 })} ${assetLabel(asset)}`);
+  const parts = Object.entries(record).map(([asset, value]) => `${formatWhole(value)} ${assetLabel(asset)}`);
   return parts.length ? parts.join(", ") : "nothing";
 }
 
 function linkLine(link: ReceiptLink): string {
-  const traced = `${Number(link.traced).toLocaleString("en-US", { maximumFractionDigits: 0 })} ${assetLabel(link.asset)}`;
+  const traced = `${formatWhole(link.traced)} ${assetLabel(link.asset)}`;
   const origin = link.kind === "seed" ? "taken in the theft" : `traced from \`${link.from.slice(0, 4)}\` (${link.kind.replace("_", " ")})`;
   return `- ${traced} ${origin}, ${link.time} [${link.tx}](${EXPLORER}/tx/${link.tx})`;
 }
 
 function largestLinks(account: TracedAccount): ReceiptLink[] {
-  return [...account.receipt].sort((a, b) => Number(b.traced) - Number(a.traced)).slice(0, LINKS_SHOWN);
+  return [...account.receipt].sort((a, b) => (toStroops(b.traced) > toStroops(a.traced) ? 1 : toStroops(b.traced) < toStroops(a.traced) ? -1 : 0)).slice(0, LINKS_SHOWN);
 }
 
 function keySection(account: TracedAccount): string {

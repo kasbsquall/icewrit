@@ -32,7 +32,7 @@ Expected last lines: `VERIFIED: 3 of 3 keys re-derived` and `VERIFIED: 1 of 1 ke
 The same check against mainnet as it is today, with no stored data (about 10 seconds each; add `--horizon <url>` to use your own Horizon):
 
 ```bash
-npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot /tmp/icewrit-fresh --online
+npm run icewrit -- verify cases/yieldblox/proposal.json --snapshot .cache/fresh --online
 ```
 
 Compare the `configSettingEntryBase64` of each `proposal.json` with the entry published by the validators:
@@ -61,10 +61,11 @@ npm run icewrit -- anchor cases/yieldblox/proposal.json --deployment anchor/depl
 npm run icewrit -- anchor cases/mercado-bitcoin/proposal.json --deployment anchor/deployment.json
 ```
 
-Expected last line of each: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal`. The command computes the record id from the file, reads the record from the contract through Soroban RPC with a simulated call, and compares keys, receipt hashes and the entry hash the contract computed on chain. With the Stellar CLI you can ask the contract directly:
+Expected last line of each: `ANCHORED: testnet contract CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF holds this proposal`. The command computes the record id from the file, reads the record from the contract through Soroban RPC with a simulated call, and compares keys, receipt hashes and the entry hash the contract computed on chain. With the Stellar CLI (30 or later) and any funded testnet identity you can ask the contract directly:
 
 ```bash
-stellar contract invoke --id CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF --network testnet --source-account <any funded testnet identity> -- entry_hash --keys '["0000000000000000ef88a3c873600ee2668ae1e76ca64e836bbd339c1f4b95f225e515072b2a9999"]'
+stellar keys generate judge --network testnet --fund
+stellar contract invoke --id CDNBB4LMER5BVJPEWRQG4G2XWHRLIFGOLZFO57HXJMQIQIDXNGVHVMKF --network testnet --source-account judge -- entry_hash --keys '["0000000000000000ef88a3c873600ee2668ae1e76ca64e836bbd339c1f4b95f225e515072b2a9999"]'
 ```
 
 It returns `a1b2bc55dbcde0f4b0ca385ca69d596f4816cef912f60b4ab9fdd6e16e6ab045`, the sha256 of the entry published in SLP-0008.

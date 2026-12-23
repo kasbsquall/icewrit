@@ -17,6 +17,11 @@ export function fromStroops(value: Stroops): string {
   return `${whole}.${fraction}`;
 }
 
+/** Whole units with thousands separators; fractions are dropped, never rounded up. */
+export function formatWhole(value: string): string {
+  return (toStroops(value) / SCALE).toLocaleString("en-US");
+}
+
 export function minStroops(a: Stroops, b: Stroops): Stroops {
   return a < b ? a : b;
 }
