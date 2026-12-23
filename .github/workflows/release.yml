@@ -1,0 +1,25 @@
+name: release
+# Builds the anchor contract in a clean runner, publishes the wasm as a release and attests it
+# (SEP-55), so anyone can check that the contract on chain was built from this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      release_name:
+        description: "Release name, v + the anchor crate version (v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: write
+  attestations: write
+
+jobs:
+  anchor:
+    uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@main
+    with:
+      release_name: ${{ inputs.release_name }}
+      release_description: "Icewrit anchor contract, built and attested by GitHub Actions (SEP-55)"
+      relative_path: anchor
+    secrets:
+      release_token: ${{ secrets.GITHUB_TOKEN }}
