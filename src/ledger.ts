@@ -3,6 +3,8 @@ import { toStroops } from "./amount.ts";
 import { DIRECTORY, HORIZON, type JsonSource } from "./net.ts";
 import type { AssetId, Transfer } from "./types.ts";
 
+/** A Horizon JSON record. This file is the only place that reads its fields; everything leaving it is typed. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
 
 const PAGE = 200;

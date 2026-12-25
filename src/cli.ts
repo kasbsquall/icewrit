@@ -134,6 +134,7 @@ async function runDiff(args: string[]): Promise<void> {
   const earlier = JSON.parse(readFileSync(first, "utf8")) as Proposal;
   const later = JSON.parse(readFileSync(second, "utf8")) as Proposal;
   const diff = diffProposals(earlier, later);
+  if (earlier.params.seedTxs.join() !== later.params.seedTxs.join()) console.log("warning   the two proposals start from different theft transactions; this compares two incidents, not two traces of one");
   console.log(`trace end ${earlier.params.until} -> ${later.params.until}`);
   for (const address of diff.added) console.log(`+ freeze  ${address}`);
   for (const address of diff.dropped) console.log(`- freeze  ${address}  (no longer holds traced value)`);

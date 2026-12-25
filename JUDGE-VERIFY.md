@@ -9,7 +9,7 @@ npm install
 npm test
 ```
 
-Expected: `Tests  49 passed (49)`. The tests that carry the claims:
+Expected: `Tests  49 passed (49)`. `npm run coverage` prints the same run with coverage (92% of statements and 94% of lines across the engine and the desk view model; the CLI wrapper is excluded), and `npm run lint` is clean. The tests that carry the claims:
 
 | Claim | Test |
 |---|---|
